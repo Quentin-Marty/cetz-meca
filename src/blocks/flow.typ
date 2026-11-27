@@ -2,7 +2,7 @@
 #import "../themes/mod.typ": *
 #import "@preview/cetz:0.5.2"
 #import "../primitives/arrow.typ": arrow
-#import "../primitives/common.typ": _add, _mid
+#import "../primitives/common.typ": _add, _mid, _xy
 #import "../primitives/shapes.typ": rectangle
 #import "../primitives/tag.typ": tag
 
@@ -14,7 +14,7 @@
 // alias: boîte, bloc, étape, case de schéma-bloc, organigramme, block, box, step, flowchart
 // ex: flow-box((0, 0), 2.4, 0.9, [signal $s(t)$], style: "accent-1")
 #let flow-box(c, w, h, body, style: "stroke", weight: "medium", radius: 0.1, fill: auto) = {
-  let (x, y) = c
+  let (x, y) = _xy(c, "flow-box")
   rectangle((x - w / 2, y - h / 2), (x + w / 2, y + h / 2), radius: radius, style: style, weight: weight, fill: if fill == auto { style } else { fill })
   tag(c, align(center, body))
 }

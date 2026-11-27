@@ -1,5 +1,6 @@
 // src/graphs/discrete-mode.typ — discrete-mode.
 #import "../themes/mod.typ": *
+#import "../primitives/common.typ": _xy
 #import "@preview/cetz:0.5.2"
 #import "../primitives/guide.typ": guide
 #import "../primitives/trace.typ": trace
@@ -16,7 +17,7 @@
 // alias: déformée discrète, mode d'une chaîne de masses, vecteur propre, mode à n ddl, corde à masses, discrete mode shape, eigenvector, mode of a mass chain
 // ex: discrete-mode((0, 0), 9, (1, -0.5), values: ([$1$], [$-0.5$]), names: ($m_1$, $m_2$))
 #let discrete-mode(o, l, v, h: 1.2, values: (), names: (), walls: true, style: "accent-3", weight: "thick") = {
-  let (x0, y) = o
+  let (x0, y) = _xy(o, "discrete-mode")
   let dx = l / (v.len() + 1)
   guide((x0, y), (x0 + l, y), weight: "normal", dash: none)
   if walls {
@@ -28,9 +29,8 @@
   for (i, a) in v.enumerate() {
     let (x, ya) = pts.at(i)
     arrow((x, y), (x, ya), style: style)
-    node((x, ya), r: 0.13, style: style)
     let up = a > 0
-    if i < values.len() { tag((x, ya + if up { 0.22 } else { -0.22 }), values.at(i), anchor: if up { "south" } else { "north" }, style: style) }
+    node((x, ya), r: 0.13, style: style, label: values.at(i, default: none), anchor: if up { "south" } else { "north" }, gap: 0.09, label-style: style)
     if i < names.len() { tag((x, y + if up { -0.18 } else { 0.18 }), names.at(i), anchor: if up { "north" } else { "south" }) }
   }
 }

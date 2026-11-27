@@ -12,7 +12,7 @@
 // uses: -
 // variants: true if step is none (complete figure) or ≥ from
 // alias: étape, visible, animation, step
-// ex: if shown(etape, 2) { … }
+// ex: if shown(2, 2) { force((0, 0), 1) }
 #let shown(step, from) = step == none or step >= from
 // brick: only | family: themes
 // sig: only(step, k)
@@ -20,7 +20,7 @@
 // uses: -
 // variants: true only at step k
 // alias: seulement, étape, step
-// ex: if only(etape, 1) { … }
+// ex: if only(1, 1) { force((0, 0), 1) }
 #let only(step, k) = step == k
 // brick: reveal | family: themes
 // sig: reveal(step, from, body)
@@ -28,5 +28,5 @@
 // uses: shown
 // variants: body drawn from step `from` on, hidden but counted in the frame before
 // alias: apparition, étape, animation, apparait, reveal, step
-// ex: reveal(etape, 2, { force((0, 0), 1) })
+// ex: reveal(1, 2, { force((0, 0), 1) })
 #let reveal(step, from, body) = if shown(step, from) { body } else { cetz.draw.hide(body, bounds: true) }

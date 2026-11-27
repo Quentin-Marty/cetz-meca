@@ -30,10 +30,11 @@
     fn-series(f => { let b = f / 50; 1e-5 * b * b / calc.sqrt(calc.pow(1 - b * b, 2) + calc.pow(0.1 * b, 2)) }, n: 400),
     annotate: p => plot-peak(p, 50, 1e-4, [50 Hz], at: (0.8, 0.3)),
   )),
-  ("freq-plot: data-series (csv rows), span-series", freq-plot(log: true, size: "half",
+  ("freq-plot: data-series, span-series, plot-band, plot-hline", freq-plot(log: true, size: "half",
     x: (min: 0.01, max: 100), y: (min: 0, max: 3, ticks: ((1, [A]), (2, [B]))),
     span-series(((0.05, 10, 2),), label: [bande]),
     data-series(csv(bytes("f,v\n0.02,0.4\n0.1,0.9\n1,1.6\n10,0.7\n50,0.3")), label: [relevé]),
+    annotate: p => { plot-band(p, 0.5, 5, label: [zone], fill: "accent-5"); plot-hline(p, 1.6, label: [seuil]) },
   )),
   ("stem-plot: Fourier coefficients of a square wave", stem-plot(size: "half",
     x: (min: 0, max: 10, label: $n$, unit: none), y: (min: 0, max: 1.4, label: $|c_n|$),
@@ -49,7 +50,7 @@
     x: (min: -2, max: 1, ticks: none, label: $"Re"$), y: (min: -1.5, max: 1.5, ticks: none, label: $"Im"$),
     param-series(k => (-0.5, calc.sqrt(k)), 0, 1.5), param-series(k => (-0.5, -calc.sqrt(k)), 0, 1.5, style: "accent-1"),
     mark-series(((-1, 0), (0, 0)), mark: "cross"),
-    annotate: p => plot-label(p, -0.5, 0, [$-1 slash 2$], anchor: "north-east", offset: (-0.05, -0.05)),
+    annotate: p => plot-label(p, -0.5, 0, [$-1 slash 2$], anchor: "south-east", offset: (-0.08, 0.08)),
   )),
 )
 

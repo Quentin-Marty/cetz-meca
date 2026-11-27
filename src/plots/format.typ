@@ -27,5 +27,5 @@
 // uses: -
 // variants: 20 log10 |v| (none for 0) ; a dB axis (scale: "db") already converts, db serves labels and computed values
 // alias: décibel, dB, gain en dB, conversion dB, decibel
-// ex: db(0.5)
+// ex: tag((0, 0), [#num(db(0.5), digits: 1) dB])
 #let db(v) = if v == 0 { none } else { 20 * calc.log(calc.abs(v)) }

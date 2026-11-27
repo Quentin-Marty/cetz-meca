@@ -13,6 +13,7 @@
 // ex: fixed-support((0, 0))
 #let fixed-support(p, normal: (-1, 0), width: 1.7, t: 0.2, spacing: 0.22, style: "stroke") = {
   let (nx, ny) = normal
+  if nx * ny != 0 or nx == ny { panic("cetz-meca fixed-support: normal must be axis-aligned, (±1, 0) or (0, ±1); got " + repr(normal) + ". Oblique wall: ground(a, b, side: …).") }
   let half = _mul((-ny, nx), width / 2)
   ground(_sub(p, half), _add(p, half), side: normal, t: t, spacing: spacing, style: style)
 }

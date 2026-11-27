@@ -50,7 +50,7 @@
     let (bx, by) = _bases(p, kind)
     for v in grid-x { guide((x0 + v, y0), (x0 + v, y0 + p.h), dash: "dotted") }
     for v in grid-y { guide((x0, y0 + v), (x0 + p.w, y0 + v), dash: "dotted") }
-    axes((bx, by), x0 + p.w - bx + 0.4, y0 + p.h - by + 0.4, down: by - y0, left: bx - x0, x: tx, y: ty)
+    axes((bx, by), x0 + p.w - bx + 0.4, y0 + p.h - by + 0.4, down: by - y0, left: bx - x0, x: tx, y: ty, weight: "thin")
     for (a, l) in xm { tick((_cx(p, a), by), dir: "x", label: l, size: 0.85em, gap: 0.12) }
     for (a, l) in ym { let v = _cy(p, a); if calc.abs(v - by) > 1e-6 { tick((bx, v), dir: "y", label: l, size: 0.85em, gap: 0.12) } }
   }

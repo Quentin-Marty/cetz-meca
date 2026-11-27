@@ -23,6 +23,7 @@
   ("spring", { spring((0, 0), 2.4, label: $k$, style: "accent-5"); spring((0, -1.2), (2.4, -0.6), n: 4) }),
   ("damper", { damper((0, 0), 2.4, label: $c$, style: "accent-1"); damper((1.2, -1.4), (1.2, -0.4)) }),
   ("block-element", { block-element((0, 0), 2.4, label: $k_L, k_T$, side: -1, gap: 0.1, block-style: "accent-5", fill: "accent-5"); block-element((0.3, -1.6), (2.1, -0.9), len: 1, h: 0.15) }),
+  ("linear-element (base of spring, damper…)", { linear-element((0, 0), 2.4, (at, L, h, s, w) => (path: (at(0.8, 0), at(1.2, h), at(1.6, 0))), label: [body]) }),
   ("spring-damper", { spring-damper((0, 0), 2.4, k: $k$, c: $c$) }),
   ("wheel", { wheel((0.5, 0)); wheel((1.2, 0), r: 0.25) }),
   ("mass: block, cart", { mass((0, 0), label: $m$, fill: "accent-1"); mass((1.4, 0), label: $m$, wheels: 2) }),
@@ -30,7 +31,7 @@
   // appuis
   ("fixed-support", { fixed-support((0.3, 0)); fixed-support((2.0, 0), normal: (1, 0)) }),
   ("simple-support, roller-support", { simple-support((0.5, 0)); roller-support((1.8, 0)) }),
-  ("hinge, beam-cut", { hinge((0.4, 0)); beam((1, 0), (2.4, 0), cut: true, fill: none) }),
+  ("hinge, beam-cut", { hinge((0.4, 0)); beam((1, 0), (2.4, 0), cut: true, fill: none); beam-cut((0.4, -0.6), (0.4, -0.2)) }),
   ("torsion-spring", { torsion-spring((1.2, 0.3), label: $k_r$) }),
   // structures
   ("beam", { beam((0, 0), (2.4, 0)); beam((0, -0.6), (2.4, -0.6), e: 0, weight: "thick") }),
@@ -39,9 +40,9 @@
   // actions, cotes
   ("labeled-arrow, force", { force((0, 0), 1.6, label: $F$, style: "accent-2"); labeled-arrow((0, -0.6), 1.6, label: $v$, at: 0.5) }),
   ("distributed-load", { beam((0, 0), (2.4, 0), e: 0, weight: "thick"); distributed-load(range(6).map(k => (0.2 + k * 0.4, 0.05)), (0, 0.6), toward: true, style: "accent-2") }),
-  ("moment, arc-label", { moment((0.6, 0), 0.5, -60deg, 60deg, label: $M$, style: "accent-3") }),
+  ("moment, arc-label", { moment((0.6, 0), 0.5, -60deg, 60deg, label: $M$, style: "accent-3"); arc-label((1.8, -0.3), 0.6, 20deg, 110deg, label: $phi$, head: "both") }),
   ("dimension: both, bars, origin", { for (i, e) in ("both", "bars", "origin").enumerate() { dimension((0, -i * 0.6), (2.4, -i * 0.6), $L$, ends: e) } }),
-  ("displacement", { displacement((0.3, 0), 1.4, label: $u(t)$, style: "accent-3") }),
+  ("displacement", { displacement((0.3, 0), 1.4, label: $u(t)$, tick: (0.25, 0.2), style: "accent-3") }),
   ("angle-mark", { trace((0, 0), (2, 0)); trace((0, 0), (1.6, 1)); angle-mark((0, 0), 1, 0deg, 32deg, label: $theta$) }),
   // graphes
   ("axis, axes", { axes((0, 0), 2.4, 1, x: $t$, y: $u$); axis((0, -0.6), 1, label: $underline(x)$) }),
@@ -53,14 +54,16 @@
   ("flow-box, flow-arrow", { flow-box((0.5, 0), 1, 0.6, [A], style: "accent-1"); flow-arrow((1, 0), (2, 0), label: [op.]); flow-box((2.5, 0), 1, 0.6, [B], style: "accent-3") }),
   // divers
   ("pedestal, housing", { pedestal(0.7, 0, 0.6, base: 0.6, top: 0.4); housing((1.6, 0), (1.6, 0.8), (2.4, 0.8), (2.4, 0)) }),
-  ("unbalanced-disc", { unbalanced-disc((1.2, 0), 0.9, 0.55, 30deg) }),
+  ("unbalanced-disc", { unbalanced-disc((1.2, 0), 1.1, 0.7, 50deg) }),
   // assemblages
-  ("mass-chain", { mass-chain((2.0,), h: 0.8, wheels: 2, wall-left: 0, floor: -0.3, springs: ($k$,), dampers: ($c$,)) }),
+  ("mass-chain", { mass-chain((2.0,), h: 1.6, wheels: 2, wall-left: 0, floor: -0.3, springs: ($k$,), dampers: ($c$,)) }),
   ("inverted-pendulum", { inverted-pendulum((1.2, 0), 1.6, angle: 15deg, label: $m$) }),
   ("footbridge", { cetz.draw.scale(0.3); footbridge(tuned-mass: true) }),
   ("coupled-pendulums", { cetz.draw.scale(0.45); coupled-pendulums((0.6, 0), 2.8, 3.6, 2.3, angles: (-15deg, 15deg), r: 0.17) }),
   ("sprung-bar", { cetz.draw.scale(0.45); sprung-bar(2.6, (-0.55, 0.55), 2.5, rest: 0, label: $G$) }),
   ("lumped-mast", { cetz.draw.scale(0.45); lumped-mast((2.6, 0), 3.6, (1.0, -0.9), mirror: true, style: "accent-2") }),
+  // matrices
+  ("matrix-grid, matrix-block", { matrix-grid((0.6, 0.6), 3, cell: 0.9, terms: ((1, -1, 0), (-1, 2, -1), (0, -1, 1)), name: $A$, id: "A"); for e in range(2) { matrix-block((0.6, 0.6), e + 1, e + 1, cell: 0.9, inset: 0.04 + 0.06 * e, radius: 0.08, style: series(e)) } }),
 )
 
 #grid(

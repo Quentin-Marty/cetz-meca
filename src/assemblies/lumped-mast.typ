@@ -1,5 +1,6 @@
 // src/assemblies/lumped-mast.typ — lumped-mast.
 #import "../themes/mod.typ": *
+#import "../primitives/common.typ": _xy
 #import "@preview/cetz:0.5.2"
 #import "../primitives/ground.typ": ground
 #import "../primitives/guide.typ": guide
@@ -14,7 +15,7 @@
 // alias: mât à masses concentrées, bâtiment à étages, console à masses, déformée d'un bâtiment, lâcher modal, lumped-mass mast, shear building, lumped cantilever
 // ex: lumped-mast((0, 0), 3.6, (1.0, -0.9), mirror: true, style: "accent-2")
 #let lumped-mast(base, h, disp, r: 0.2, mirror: false, floor: 0.8, style: "stroke", weight: "medium") = {
-  let (o, y0) = base
+  let (o, y0) = _xy(base, "lumped-mast")
   let step = h / disp.len()
   if floor != none { ground((o - floor, y0), (o + floor, y0)) }
   guide((o, y0), (o, y0 + h), weight: "normal")

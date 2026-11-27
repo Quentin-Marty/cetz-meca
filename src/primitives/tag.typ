@@ -15,6 +15,8 @@
   import cetz.draw: content
   let q = if offset == (0, 0) { p } else if type(p) == array and p.len() == 2 { _add(p, offset) } else { (rel: offset, to: p) }
   let b = if size == none { body } else { text(size: size, body) }
-  let b = if style == none { b } else { text(fill: ink(theme: th, style), b) }
+  // theme key `text-paint` (used by tools/overlap.py) forces the colour of every label
+  let tp = th.at("text-paint", default: none)
+  let b = if tp != none { text(fill: tp, b) } else if style == none { b } else { text(fill: ink(theme: th, style), b) }
   if angle == 0deg and padding == 0 { content(q, anchor: anchor, b) } else { content(q, anchor: anchor, angle: angle, padding: padding, b) }
 })

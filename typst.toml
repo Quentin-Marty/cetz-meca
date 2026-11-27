@@ -10,4 +10,4 @@ keywords = ["cetz", "mechanics", "engineering", "diagram", "spring", "beam", "vi
 categories = ["visualization", "components"]
 disciplines = ["engineering", "physics"]
 compiler = "0.15.0"
-exclude = ["gallery", "docs", "tools", "justfile", "CLAUDE.md", ".gitignore"]
+exclude = ["gallery", "docs", "tools", "audit", "build", "justfile", "CLAUDE.md", ".gitignore"]
