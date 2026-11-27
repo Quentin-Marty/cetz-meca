@@ -1,0 +1,11 @@
+# Typst / editors
+*.pdf
+/build/
+.DS_Store
+__pycache__/
+*.pyc
+# rendered gallery images are committed (used by the README); scratch renders are not
+/gallery/*-tmp.png
+# theme variants are regenerated on demand (`just gallery bw`)
+/gallery/*-bw.png
+/gallery/*-print.png

@@ -1,0 +1,13 @@
+[package]
+name = "cetz-meca"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Quentin Marty <https://github.com/Quentin-Marty>"]
+license = "MIT"
+description = "Composable CeTZ bricks for mechanics diagrams: springs, masses, supports, beams, loads and plots."
+repository = "https://github.com/Quentin-Marty/cetz-meca"
+keywords = ["cetz", "mechanics", "engineering", "diagram", "spring", "beam", "vibration", "physics"]
+categories = ["visualization", "components"]
+disciplines = ["engineering", "physics"]
+compiler = "0.15.0"
+exclude = ["gallery", "docs", "tools", "justfile", "CLAUDE.md", ".gitignore"]
