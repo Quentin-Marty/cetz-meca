@@ -11,4 +11,5 @@
 #import "src/plots/mod.typ": *
 #import "src/blocks/mod.typ": *
 #import "src/misc/mod.typ": *
+#import "src/matrices/mod.typ": *
 #import "src/assemblies/mod.typ": *

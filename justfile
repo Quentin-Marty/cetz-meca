@@ -17,6 +17,23 @@ briques *word:
 gallery theme="screen":
     for f in gallery/*.typ; do typst compile --root . --input theme={{theme}} --ppi 130 "$f" "${f%.typ}{{ if theme == "screen" { "" } else { "-" + theme } }}.png"; done
 
+# Skeleton of a new brick (file, export, gallery entry): just brique-new <family> <name> [primitives|linear-element|plot]
+brique-new family name base="primitives":
+    {{py}} tools/brique_new.py {{family}} {{name}} --base {{base}}
+
+# Labels drawn on a line in the gallery (raster check of gallery/catalogue.typ and gallery/plots.typ)
+overlap:
+    {{py}} tools/overlap.py
+
+# Every check before handing a change over: lint, gallery (screen; bw compiled in build/), labels on lines,
+# then the gallery images that changed (review them: an unintended change is a regression)
+check:
+    just lint
+    just gallery
+    for f in gallery/*.typ; do typst compile --root . --input theme=bw "$f" "build/$(basename "${f%.typ}")-bw.pdf"; done
+    {{py}} tools/overlap.py
+    @git status --short gallery/ | grep png || echo "gallery images unchanged"
+
 # Regenerate docs/BRIQUES.md
 docs:
     {{py}} tools/briques.py --figures gallery --out docs/BRIQUES.md > /dev/null

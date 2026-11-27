@@ -4,42 +4,34 @@
 #import "../primitives/tag.typ": tag
 #import "../primitives/guide.typ": guide
 #import "../primitives/markers.typ": node
+#import "../primitives/callout.typ": callout
+#import "../primitives/common.typ": _one-of
 #import "coords.typ": plot-pt, plot-x, plot-y
-
-// Offset of a label away from its point, following the anchor ("south-west" → up and right).
-#let _away(anchor, d) = ((if "west" in anchor { d } else if "east" in anchor { -d } else { 0 }), (if "south" in anchor { d } else if "north" in anchor { -d } else { 0 }))
 
 // brick: plot-point | family: plots
 // sig: plot-point(p, x, y, label: none, anchor: "south-west", drop: none, r: 0.09, style: "accent-4", fill: true)
 // anchors: -
-// uses: node, tag, guide, plot-pt
-// variants: marked point (x, y) and its label (anchor = side of the label) ; drop "x" | "y" | "both" = dotted lines down to the axes ; fill false = open circle
+// uses: node, guide, plot-pt
+// variants: marked point (x, y) and its label (anchor = side of the label) ; drop "x" | "y" | "both" = dotted lines down to the axes ; fill false = open circle, or as node (true, "tint", a style)
 // alias: point remarquable, marqueur, point de fonctionnement, maximum, valeur lue, marked point, marker, readout
 // ex: plot(annotate: p => plot-point(p, 0.5, 0.5, label: [A], drop: "both"))
 #let plot-point(p, x, y, label: none, anchor: "south-west", drop: none, r: 0.09, style: "accent-4", fill: true) = {
   let c = plot-pt(p, x, y)
   if drop in ("x", "both") { guide(c, (c.at(0), p.base-y), dash: "dotted") }
   if drop in ("y", "both") { guide(c, (p.base-x, c.at(1)), dash: "dotted") }
-  node(c, r: r, style: style, fill: fill, outline: if fill { none } else { "medium" })
-  if label != none { tag(c, label, style: style, anchor: anchor, offset: _away(anchor, r + 0.05)) }
+  node(c, r: r, style: style, fill: fill, outline: if fill == false or fill == none { "medium" } else { none }, label: label, anchor: anchor, gap: 0.05, label-style: style)
 }
 
 // brick: plot-peak | family: plots
 // sig: plot-peak(p, x, y, label, at: (0.6, 0.5), r: 0.14, style: "accent-4")
 // anchors: -
-// uses: node, trace, tag, plot-pt
+// uses: callout, plot-pt
 // variants: circled peak (or antiresonance) with a leader line to its label, placed at `at` (cm) from the point
 // alias: pic, pic entouré, résonance, antirésonance, renvoi, peak, circled peak, callout
 // ex: plot(annotate: p => plot-peak(p, 0.5, 0.8, [1,81 Hz]))
 #let plot-peak(p, x, y, label, at: (0.6, 0.5), r: 0.14, style: "accent-4") = {
   let c = plot-pt(p, x, y)
-  let (dx, dy) = at
-  let d = calc.sqrt(dx * dx + dy * dy)
-  let q = (c.at(0) + dx, c.at(1) + dy)
-  node(c, r: r, style: style, fill: false, outline: "medium")
-  trace((c.at(0) + r * dx / d, c.at(1) + r * dy / d), q, style: style, weight: "thin")
-  let a = if calc.abs(dy) > 2 * calc.abs(dx) { if dy > 0 { "south" } else { "north" } } else if dx > 0 { "west" } else { "east" }
-  tag(q, label, style: style, anchor: a, padding: 0.06)
+  callout(c, (c.at(0) + at.at(0), c.at(1) + at.at(1)), label, r: r, fill: false, outline: "medium", gap: 0, style: style)
 }
 
 // brick: plot-vline | family: plots
@@ -65,6 +57,7 @@
 // alias: ligne horizontale, niveau, seuil, asymptote horizontale, valeur limite, horizontal line, level, threshold
 // ex: plot(annotate: p => plot-hline(p, 0.5, label: [seuil]))
 #let plot-hline(p, y, label: none, x0: none, x1: none, side: "east", style: "guide", weight: "thin", dash: "dashed") = {
+  let _ = _one-of(side, ("east", "west"), "plot-hline", "side")
   let v = plot-y(p, y)
   let a = if x0 == none { p.o.at(0) } else { plot-x(p, x0) }
   let b = if x1 == none { p.o.at(0) + p.w } else { plot-x(p, x1) }

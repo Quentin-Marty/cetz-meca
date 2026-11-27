@@ -5,7 +5,9 @@
   briques.py [--figures DIR ...] <word>                  bricks whose name, family or alias contains <word>
   briques.py [--figures DIR ...] [--out FILE] --lint     regenerate the index and check:
       errors (exit 1): brick without its normalised comment, missing field, unknown `uses`,
-                       circular dependency, figure still using the old French names;
+                       circular dependency, `sig` that differs from the real parameters, `uses` that
+                       misses a brick the body calls, `ex` that does not compile (inside a canvas),
+                       drawing brick shown in no gallery file, figure still using the old French names;
       warnings: figure that draws by hand what a brick already draws (raw CeTZ calls, arrow + its
                 label, curve + its opposite, ...), figure that defines a local drawing function or
                 imports drawing code from another figure.
@@ -18,6 +20,7 @@ Normalised comment, right above `#let <name>(` (one line per field):
   // sig: … // anchors: … // uses: … // variants: … // alias: … // ex: …
 """
 import math
+import subprocess
 import re
 import sys
 import unicodedata
@@ -26,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "src"
 FIELDS = ["sig", "anchors", "uses", "variants", "alias", "ex"]
-ORDER = ["primitives", "elements", "supports", "structures", "actions", "dimensions", "graphs", "plots", "blocks", "assemblies", "misc"]
+ORDER = ["primitives", "elements", "supports", "structures", "actions", "dimensions", "graphs", "plots", "blocks", "matrices", "assemblies", "misc"]
 
 # Patterns (regex over one or two consecutive lines of a figure) that a brick already draws.
 PATTERNS = [
@@ -45,7 +48,8 @@ OLD_NAMES = r"(?<![\w.-])(trait|teinte|aplat|apparait|courbe|repere|bati|appui|r
 
 
 def fold(s):
-    return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
+    s = s.lower().replace("œ", "oe").replace("æ", "ae")
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
 
 
 def read_bricks():
@@ -76,6 +80,9 @@ def read_bricks():
             missing = [c for c in FIELDS if c not in b]
             if missing:
                 errors.append(f"{b['file']}:{i + 1}: brick `{name}`, missing field(s): {', '.join(missing)}")
+            todo = [c for c in FIELDS if "TODO" in b.get(c, "")]
+            if todo:
+                errors.append(f"{b['file']}:{i + 1}: brick `{name}`, field(s) still TODO: {', '.join(todo)}")
             b["uses"] = [u.strip() for u in b.get("uses", "-").split(",") if u.strip() not in ("-", "")]
             b["alias"] = [a.strip() for a in b.get("alias", "").split(",") if a.strip()]
             bricks[name] = b
@@ -99,6 +106,107 @@ def read_bricks():
         if n not in state:
             visit(n, [])
     return bricks, errors
+
+
+# ---------- consistency of the normalised comments with the code ----------
+NOT_DRAWN = {"themes"}                                  # families that need not appear in the gallery
+PURE = {"plot-x", "plot-y", "plot-pt", "num", "db"}     # value functions, shown through other bricks
+
+
+def _params(s):
+    """Top-level comma-separated items of a parameter list."""
+    out, depth, cur = [], 0, ""
+    for c in s:
+        depth += c in "([{"
+        depth -= c in ")]}"
+        if c == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += c
+    out.append(cur.strip())
+    return [o for o in out if o]
+
+
+def _paren(text, start):
+    """Text between the parenthesis at `start` and its match."""
+    depth = 0
+    for i in range(start, len(text)):
+        depth += text[i] == "("
+        depth -= text[i] == ")"
+        if depth == 0:
+            return text[start + 1:i]
+    return ""
+
+
+def _bodies(bricks):
+    """name → (signature text, body text without comments) of each brick, read from its file."""
+    out, per_file = {}, {}
+    for n, b in bricks.items():
+        per_file.setdefault(b["file"], []).append((b["line"], n))
+    for f, lst in per_file.items():
+        lines = (ROOT / f).read_text(encoding="utf-8").split("\n")
+        lst.sort()
+        for i, (ln, n) in enumerate(lst):
+            end = lst[i + 1][0] - 1 if i + 1 < len(lst) else len(lines)
+            text = "\n".join(lines[ln - 1:end])
+            sig = _paren(text, text.index("("))
+            body = re.sub(r"//[^\n]*", "", text[text.index("(") + len(sig) + 2:])
+            out[n] = (sig, body)
+    return out
+
+
+def check_comments(bricks):
+    errors, bodies = [], _bodies(bricks)
+    names = sorted(bricks, key=len, reverse=True)
+    call = re.compile(r"(?<![\w.-])(?:P\.)?(" + "|".join(map(re.escape, names)) + r")\(")
+    for n, b in bricks.items():
+        where = f"{b['file']}:{b['line']}: `{n}`"
+        sig, body = bodies[n]
+        code = _params(sig)
+        named = {p.split(":")[0].strip() for p in code if ":" in p}
+        spread = any(p.startswith("..") for p in code)
+        doc = b.get("sig", "")
+        if "(" in doc:
+            documented = {p.split(":")[0].strip() for p in _params(_paren(doc, doc.index("("))) if ":" in p and not p.startswith((".", "…"))}
+            if named - documented:
+                errors.append(f"{where}: sig lacks parameter(s) {', '.join(sorted(named - documented))}")
+            if documented - named and not spread:
+                errors.append(f"{where}: sig lists unknown parameter(s) {', '.join(sorted(documented - named))}")
+        called = {m.group(1) for m in call.finditer(body)} - {n}
+        missing = [u for u in called - set(b["uses"]) if bricks[u]["family"] not in NOT_DRAWN]
+        if missing:
+            errors.append(f"{where}: calls {', '.join(sorted(missing))} but `uses` does not list it")
+    return errors
+
+
+def check_examples(bricks):
+    """Every `ex` compiles inside a canvas (one Typst run; on failure, one run per brick to name it)."""
+    build = ROOT / "build"
+    build.mkdir(exist_ok=True)
+    head = '#import "/lib.typ": *\n#import "@preview/cetz:0.5.2"\n#set page(width: auto, height: auto)\n'
+    def run(items, name):
+        src = build / f"{name}.typ"
+        src.write_text(head + "\n#pagebreak()\n".join(f"#cetz.canvas({{ {b['ex']} }})" for _, b in items) + "\n", encoding="utf-8")
+        r = subprocess.run(["typst", "compile", "--root", str(ROOT), str(src), str(build / f"{name}.pdf")], capture_output=True, text=True)
+        return r.returncode, r.stderr
+    items = [(n, b) for n, b in bricks.items() if b.get("ex")]
+    if run(items, "lint-ex")[0] == 0:
+        return []
+    errors = []
+    for n, b in items:
+        code, err = run([(n, b)], "lint-ex-one")
+        if code:
+            msg = next((l for l in err.splitlines() if l.startswith("error")), "?")
+            errors.append(f"{b['file']}:{b['line']}: `{n}`: ex does not compile inside a canvas: {msg}")
+    return errors
+
+
+def check_gallery(bricks):
+    code = "".join(re.sub(r"//[^\n]*", "", f.read_text(encoding="utf-8")) for f in (ROOT / "gallery").glob("*.typ"))
+    return [f"{b['file']}:{b['line']}: `{n}` is shown in no gallery file (gallery/catalogue.typ, or gallery/plots.typ for plots)"
+            for n, b in bricks.items()
+            if b["family"] not in NOT_DRAWN and n not in PURE and not re.search(rf"(?<![\w.-]){re.escape(n)}\(", code)]
 
 
 def figure_files(dirs):
@@ -269,7 +377,7 @@ def main():
     text = generate(bricks, usage, out)
     if lint:
         e2, warnings = check_figures(figs, bricks)
-        errors += e2
+        errors += e2 + check_comments(bricks) + check_gallery(bricks) + check_examples(bricks)
         for w in warnings:
             print("warning:", w)
         for e in errors:

@@ -2,15 +2,17 @@
 #import "../themes/mod.typ": *
 #import "plot.typ": plot
 #import "scale.typ": _sizes
+#import "../primitives/common.typ": _one-of
 
 // brick: plot-stack | family: plots
 // sig: plot-stack(..items, dir: "column", base: plot, size: "full", gap: auto, share-x: true, step: none, origin: (0, 0))
 // anchors: those of each item named with `name:` in its arguments
 // uses: plot
 // variants: items = arguments(…) of each plot (own series, y axis, title, from, name ; `use: time-plot` to change the plot of one item) ; dir "column" (first item on top ; share-x = numbers and title of x only under the last) | "row" (side by side, e.g. signal and its spectrum) ; base = plot of every item (time-plot, freq-plot…)
-// alias: graphes empilés, superposés, côte à côte, abscisse commune, enregistrements, stacked plots, subplots, shared axis
+// alias: graphes empilés, superposés, juxtaposés, abscisse commune, enregistrements, stacked plots, subplots, shared axis
 // ex: plot-stack(arguments(fn-series(calc.sin), y: (min: -1, max: 1)), arguments(fn-series(calc.cos), y: (min: -1, max: 1)), size: "strip", x: (min: 0, max: 6))
 #let plot-stack(..items, dir: "column", base: plot, size: "full", gap: auto, share-x: true, step: none, origin: (0, 0)) = {
+  let _ = _one-of(dir, ("column", "row"), "plot-stack", "dir")
   let common = items.named()
   let its = items.pos()
   let (x, y) = origin

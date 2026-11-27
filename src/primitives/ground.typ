@@ -1,7 +1,7 @@
 // src/primitives/ground.typ — ground.
 #import "../themes/mod.typ": *
 #import "@preview/cetz:0.5.2"
-#import "common.typ": _add, _len, _lerp, _sub, _resolve
+#import "common.typ": _add, _len, _lerp, _sub, _resolve, _one-of
 
 // brick: ground | family: primitives
 // sig: ground(..pts, side: "right", spacing: 0.35, n: auto, t: 0.2, style: "stroke", weight: "medium")
@@ -18,7 +18,9 @@
     let (a, b) = (p.at(i), p.at(i + 1))
     let d = _sub(b, a)
     let l = _len(d)
+    if l == 0 { panic("cetz-meca ground: zero-length segment (two consecutive points coincide).") }
     let (dx, dy) = if type(side) == array { side } else {
+      let _ = _one-of(side, ("right", "left"), "ground", "side")
       let k = if side == "right" { 1 } else { -1 }
       (k * d.at(1) / l, -k * d.at(0) / l)
     }

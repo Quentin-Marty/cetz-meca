@@ -1,5 +1,6 @@
 // src/graphs/plot-frame.typ — plot-frame.
 #import "../themes/mod.typ": *
+#import "../primitives/common.typ": _xy
 #import "@preview/cetz:0.5.2"
 #import "../primitives/guide.typ": guide
 #import "../primitives/shapes.typ": rectangle
@@ -14,7 +15,7 @@
 // alias: cadre de graphe, cadre, graphique, diagramme, oscillogramme, plot frame, chart, box plot area
 // ex: plot-frame((0, 0), 5, 3, xs: ((0, [0]), (5, [10])), grid-y: (1, 2), marks: 0.1)
 #let plot-frame(o, w, h, xs: (), ys: (), grid-x: (), grid-y: (), grid-dash: "dotted", size: 0.85em, gap-x: 0.22, gap-y: 0.1, marks: 0, minor-x: (), minor-y: (), style: "stroke", weight: "thin") = {
-  let (x0, y0) = o
+  let (x0, y0) = _xy(o, "plot-frame")
   for g in grid-x { let (v, d) = if type(g) == array { g } else { (g, grid-dash) }; guide((x0 + v, y0), (x0 + v, y0 + h), dash: d) }
   for g in grid-y { let (v, d) = if type(g) == array { g } else { (g, grid-dash) }; guide((x0, y0 + v), (x0 + w, y0 + v), dash: d) }
   rectangle(o, (x0 + w, y0 + h), style: style, weight: weight)

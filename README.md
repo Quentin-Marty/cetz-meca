@@ -45,7 +45,7 @@ Each example is a complete file in [`gallery/`](gallery/) (preamble: the two imp
   mass-chain((3,), h: 2, labels: ($m$,), wheels: 2, wall-left: 0, floor: -0.3, floor-x: (0, 4.8),
     springs: ($k$,), dampers: ($c$,), spring-args: (style: spring-style), damper-args: (style: damper-style))
   force((4, 1), 1.3, label: $F(t)$, style: load)
-  displacement((3.5, 2.35), 1, label: $u(t)$, at: 0.6, style: "accent-3")
+  displacement((3.5, 2.35), 1, label: $u(t)$, at: 0.6, tick: (0.25, 0.2), style: "accent-3")
   let x = 8.2
   mass((x, 0), h: 2, label: $m$)
   force((x + 1, 1), 1.2, label: $F$, style: load)
@@ -202,28 +202,26 @@ by a normalised comment (signature, anchors, used bricks, variants, French and E
 
 | family | bricks |
 |---|---|
-| primitives | `trace`, `arrow`, `tag`, `node`, `cross`, `ellipse`, `band`, `rectangle`, `ground`, `zigzag`, `spiral`, `arc-arrow`, `guide`, `tick`, `curve`, `bend`, `smooth` |
-| elements | `linear-element`, `spring`, `damper`, `spring-damper`, `wheel`, `mass`, `point-mass` |
-| supports | `fixed-support`, `simple-support`, `roller-support`, `hinge`, `beam-cut`, `torsion-spring` |
+| primitives | `arc-arrow`, `arrow`, `callout`, `curve`, `bend`, `smooth`, `ground`, `guide`, `node`, `cross`, `ellipse`, `band`, `rectangle`, `spiral`, `tag`, `tick`, `trace`, `zigzag` |
+| elements | `linear-element`, `spring`, `damper`, `spring-damper`, `block-element`, `wheel`, `mass`, `point-mass` |
+| supports | `fixed-support`, `hinge`, `beam-cut`, `simple-support`, `roller-support`, `torsion-spring` |
 | structures | `beam`, `supported-beam`, `frame` |
-| actions | `labeled-arrow`, `force`, `distributed-load`, `arc-label`, `moment` |
-| dimensions | `dimension`, `displacement`, `angle-mark` |
-| graphs | `axis`, `axes`, `plot-frame`, `mode-shape` |
+| actions | `arc-label`, `moment`, `distributed-load`, `labeled-arrow`, `force` |
+| dimensions | `angle-mark`, `dimension`, `displacement` |
+| graphs | `axis`, `axes`, `discrete-mode`, `mode-shape`, `plot-frame` |
 | plots | `plot`, `time-plot`, `freq-plot`, `transfer-plot`, `stem-plot`, `plot-stack` ; series `fn-series`, `param-series`, `envelope-series`, `data-series`, `stem-series`, `span-series`, `mark-series` ; annotations `plot-point`, `plot-peak`, `plot-vline`, `plot-hline`, `plot-label`, `plot-dim`, `plot-band` ; `plot-pt`, `plot-x`, `plot-y`, `num`, `db` |
 | blocks | `flow-box`, `flow-arrow` |
-| misc | `pedestal`, `housing`, `unbalanced-disc` |
-| assemblies | `mass-chain`, `inverted-pendulum`, `footbridge` |
+| matrices | `matrix-grid`, `matrix-block` |
+| assemblies | `coupled-pendulums`, `footbridge`, `inverted-pendulum`, `lumped-mast`, `mass-chain`, `sprung-bar` |
+| misc | `housing`, `pedestal`, `unbalanced-disc` |
 
 Two-point elements take `(a, b)` where `b` is a point or a horizontal length; many bricks accept
 `label:`, `style:`, `weight:` and an `id:` that exposes named anchors (`"m1.right"`).
 
 ## Contributing
 
-How to make a figure and when to create a brick: [`docs/USAGE.md`](docs/USAGE.md).
-`just lint` checks every brick (normalised comment, known dependencies, no cycle) and the gallery;
-`just briques <word>` searches the index; `just gallery` re-renders the images. New bricks are general,
-reuse lower bricks instead of redrawing, use neutral styles only, and get an entry in
-`gallery/catalogue.typ`.
+Making a figure: [`docs/USAGE.md`](docs/USAGE.md). Adding a brick, a variant or an option:
+[`docs/BRICK.md`](docs/BRICK.md) (the single procedure). `just check` runs every check.
 
 ## License
 

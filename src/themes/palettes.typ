@@ -9,7 +9,8 @@
 //
 // A theme = a dictionary with one entry (c: colour, dash: pattern[, deco: "zigzag"|"wave"|"coil"])
 // per style below; optional keys: `weights` (thicknesses), `paper` (background colour),
-// `flat-tint` (one fill colour for every tint, e.g. for black and white).
+// `flat-tint` (one fill colour for every tint, e.g. for black and white), `text-paint` (one colour for every
+// label, used by tools/overlap.py).
 //   stroke     ordinary lines, axes, outlines
 //   guide      construction lines, grids, reminders
 //   dimension  dimensions, measurements
@@ -25,7 +26,7 @@
   guide: (c: luma(150), dash: none),
   dimension: (c: luma(60), dash: none),
   accent-1: (c: rgb("#4a7fb5"), dash: none),
-  accent-2: (c: rgb("#f39f71"), dash: none),
+  accent-2: (c: rgb("#8e5bb5"), dash: none),  // distinct from accent-3: applied load ≠ unknown
   accent-3: (c: rgb("#f39f71"), dash: none),
   accent-4: (c: rgb("#c0392b"), dash: none),
   accent-5: (c: rgb("#6aa84f"), dash: none),

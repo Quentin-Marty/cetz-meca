@@ -1,9 +1,8 @@
 // src/actions/arcs.typ — arc-label, moment.
 #import "../themes/mod.typ": *
 #import "@preview/cetz:0.5.2"
-#import "labeled-arrow.typ": _anchor-beyond
 #import "../primitives/arc-arrow.typ": arc-arrow
-#import "../primitives/common.typ": _add
+#import "../primitives/common.typ": _add, _anchor-beyond
 #import "../primitives/tag.typ": tag
 
 // brick: arc-label | family: actions

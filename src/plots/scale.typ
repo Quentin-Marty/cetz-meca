@@ -10,7 +10,13 @@
 // Axis dictionary with its defaults ((min, max) accepted as a shorthand).
 #let _axis(spec) = {
   let s = if type(spec) == array { (min: spec.at(0), max: spec.at(1)) } else { spec }
-  (scale: "lin", ticks: auto, minor: auto, label: none, unit: none, format: auto, labels: true) + s
+  let a = (scale: "lin", ticks: auto, minor: auto, label: none, unit: none, format: auto, labels: true) + s
+  if a.scale not in ("lin", "log", "db") { panic("cetz-meca plot: axis scale = " + repr(a.scale) + " is not one of \"lin\", \"log\", \"db\".") }
+  if "min" in a and "max" in a {
+    if a.min >= a.max { panic("cetz-meca plot: axis min (" + repr(a.min) + ") must be smaller than max (" + repr(a.max) + ").") }
+    if a.scale == "log" and a.min <= 0 { panic("cetz-meca plot: a log axis needs min > 0, got " + repr(a.min) + ".") }
+  } else if a.scale != "lin" { panic("cetz-meca plot: a " + a.scale + " axis needs min and max (the automatic range is for linear axes only).") }
+  a
 }
 
 // Data value → display coordinate (lin: v ; log: log10 v ; db: 20 log10 |v|) ; none when undefined.

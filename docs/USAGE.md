@@ -17,41 +17,12 @@ Brick contents (signatures, anchors, variants, examples) are **not** repeated he
    imported from another document.
 5. Render and compare with the source; fix.
 
-## 2. Decision tree
+## 2. A brick is missing
 
-```
-concept found by `just briques`?
-├─ yes, draws it as is ................................. reuse it
-├─ yes, but an aspect is missing ...................... add an OPTION (named argument, default = old drawing)
-├─ same implementation, different drawing ............. shared BASE FUNCTION + thin named bricks
-│                                                        (linear-element → spring, damper)
-├─ no; it is a small sub-motif used by bricks ......... new PRIMITIVE (src/primitives/)
-└─ no; it is a concept of its own ..................... new BRICK in src/<family>/
-motif already present twice (two documents, two bricks) → factor it now, migrate every use
-```
+Missing brick, variant or option, or a motif drawn twice: add it to cetz-meca first, following
+`docs/BRICK.md` (the single procedure), then use it. Never a drawing function in a document.
 
-Never one function with a `type: "…"` argument for different concepts; never a brick in a document.
-
-## 3. Adding a brick
-
-- File `src/<family>/<brick>.typ` (one brick or a small coherent group, < ~80 lines), relative imports
-  only, exported by `src/<family>/mod.typ`.
-- Normalised comment right above `#let <name>(` (checked by `just lint`):
-
-  ```typ
-  // brick: <name> | family: <family>
-  // sig: <name>(a, b, label: none, style: "stroke", weight: "normal", id: none)
-  // anchors: <named anchors exposed with id:, or "-">
-  // uses: <bricks called, comma separated, or "-">
-  // variants: <options and what they change>
-  // alias: <French words>, <English words>
-  // ex: <one call that compiles>
-  ```
-- An entry in `gallery/catalogue.typ`; then `just lint` (0 error, 0 warning) and `just gallery` (look at
-  the PNG). The local package is a symbolic link: nothing to install.
-- The version in `typst.toml` changes only for a release.
-
-## 4. Styles and themes
+## 3. Styles and themes
 
 - A brick takes a neutral `style:` (`stroke`, `guide`, `dimension`, `accent-1` … `accent-11`), a
   `weight:` (`thin`, `normal`, `medium`, `thick`, `heavy`, `band`) and possibly `fill: <style>`.
@@ -64,7 +35,7 @@ Never one function with a `type: "…"` argument for different concepts; never a
 - Outside a canvas: `ink(style)`, `pen(style, weight)`, `tint(style)`.
 - Progressive figures: `reveal(step, n, {…})` (same frame at every step), `shown`, `only`.
 
-## 5. Shared base functions
+## 4. Shared base functions
 
 Reuse these instead of re-implementing a motif (`just briques <name>` for the signature):
 
@@ -74,16 +45,15 @@ Reuse these instead of re-implementing a motif (`just briques <name>` for the si
 | construction line, grid line | `guide` |
 | arrow, curved arrow | `arrow`, `arc-arrow`, `labeled-arrow` |
 | label anchored to a point | `tag` (never a label centred at a fixed distance) |
-| point, node, cross | `node`, `cross`, `tick` |
+| point (with its label), cross | `node` (`label:`, `anchor:`), `cross`, `tick` |
 | function or parametric curve in canvas units | `curve`, `smooth`, `bend` |
 | two-point element (spring, damper…) | `linear-element` |
 | hatched ground | `ground` |
 | graph in data coordinates | `plot` |
 
-Internal helpers (`_`-prefixed, `src/primitives/common.typ`: `_add`, `_lerp`, `_end`, `_resolve`,
-`_group`, `_fill`…) are for bricks only, never for documents.
+Internal helpers (`_`-prefixed) are for bricks only, never for documents (list: `docs/BRICK.md`).
 
-## 6. Graphs: `plot` and its presets
+## 5. Graphs: `plot` and its presets
 
 A graph is described in **data coordinates**; never a conversion, a tick list, a grid or a clipping by
 hand, never a call to the engine (`scale`, `coords`, `frame`, `legend`).
@@ -104,7 +74,7 @@ plot(x: (min: 0, max: 3, label: $beta$), y: (min: 0.1, max: 100, scale: "log"),
   `plot-band`; any brick at `plot-pt(p, x, y)`. Decimal comma: `num(v)`.
 - Which brick for which graph: table in `README.md` ("Graphs in data coordinates").
 
-## 7. Measured data (CSV)
+## 6. Measured data (CSV)
 
 Digitised or measured points go in a CSV file next to the document (`data/<id>.csv`, optional header
 line, decimal point or comma, an empty cell breaks the curve), read by Typst and passed as data:
