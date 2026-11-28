@@ -4,8 +4,15 @@
 
 First version, extracted from a set of mechanical-engineering course notes.
 
-- 54 bricks in 10 families: primitives, elements, supports, structures, actions, dimensions,
-  graphs, blocks, misc, assemblies.
+- 104 bricks in 12 families: primitives, elements, supports, structures, actions, dimensions,
+  graphs, plots, blocks, matrices, misc, assemblies (index: `docs/BRIQUES.md`, search: `just briques`).
+- Continuum mechanics: `curved-beam`, `cylinder` (any axis direction, cross-sections, anchors),
+  `tube-section`, `hatch`, `beam-load`, `radial-load` (circle or any polar contour), `stress-element`,
+  `triad` (optional out-of-plane vector), `normal-axis`.
+- Options: `ellipse(start:, stop:, angle:)`, `rectangle(angle:)`, `bend(head:)`, `smooth(close:, fill:)`,
+  `supported-beam(labels:)`, `distributed-load(envelope:)`, `fn-series(breaks:)`; short dimensions
+  switch to outside arrows; `ground` spreads its hatches along the whole polyline.
+- Clear error messages for wrong inputs; the `bw` theme gives each accent its own fill grey.
 - Neutral styles (`stroke`, `guide`, `dimension`, `accent-1` … `accent-11`) and weights; built-in
   themes `screen`, `print`, `bw` selected with `--input theme=…`; custom themes with `set-theme`.
 - Optional line decoration per style (`deco: "zigzag" | "wave" | "coil"`).

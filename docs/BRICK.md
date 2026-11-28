@@ -41,12 +41,12 @@ from the matching example, exports it from `mod.typ`, adds a gallery entry (`gal
   arguments win, axis dictionaries are merged key by key. Series are data (`fn-series`…); annotations
   receive `p` and place things with `plot-pt(p, x, y)`, `plot-x`, `plot-y`.
 
-## 4. Helpers (`src/primitives/common.typ`, for bricks only)
+## 4. Helpers (`src/primitives/common.typ`, which re-exports `anchors.typ`; for bricks only)
 
 `_add(p, d)` `_sub(p, q)` `_mul(p, k)` `_len(d)` `_lerp(p, q, s)` `_mid(p, q)` · `_end(a, b)` (b = point
 or horizontal length) · `_resolve(pts, fn)` (accepts CeTZ anchors) · `_group(id, anchors, body)`
 (anchors exposed when `id` is given) · `_fill(f, theme)` · `_mark(head, scale)` ·
-`_anchor-beyond(dx, dy)` (anchor of a label beyond a point in a direction) · `_away(anchor, d)` (offset
+`_ellipse-pts(c, rx, ry, start:, stop:, angle:)` (points of an ellipse or of an arc of it, in `shapes.typ`) · `_anchor-beyond(dx, dy)` (anchor of a label beyond a point in a direction) · `_away(anchor, d)` (offset
 of a label away from its point) · checks `_xy(p, who)`, `_unit(d, who)`, `_one-of(v, options, who, arg)`.
 Theme in a primitive: `cetz.draw.get-ctx(ctx => { let th = _theme(ctx); … pen(theme: th, style, weight) })`;
 a brick calls primitives and never reads the theme itself.

@@ -38,7 +38,7 @@ PATTERNS = [
     (r"curve\([^\n]*\)\s*\n\s*curve\(\s*t => -", "curve and its opposite: envelope or mode-shape(mirror: true)"),
     (r"rectangle\([^\n]*\)\s*\n\s*tag\([^\n]*\$[mM]", "rectangle + label m: mass"),
     (r'trace\(\((-?[\d.]+), (-?[\d.]+)\), \(\1, (-?[\d.]+)\), weight: "thin"\)', "small tick by hand: tick"),
-    (r"(?<![\w-])cetz\.(?!canvas\(|draw\.(scale|translate|rotate|set-origin|group|on-layer)\()", "qualified CeTZ call (cetz.draw.…): use a brick; only cetz.canvas and assembly transforms (scale, translate, rotate, set-origin, group, on-layer) are allowed"),
+    (r"(?<![\w-])cetz\.(?!canvas\(|draw\.(scale|translate|set-origin|group|on-layer)\()", "qualified CeTZ call (cetz.draw.…): use a brick; only cetz.canvas and assembly transforms (scale, translate, set-origin, group, on-layer) are allowed — a rotation that orients a brick is a missing option (angle:, dir:) of that brick"),
     (r"import\s+cetz\.|import\s+\"@preview/cetz:[\d.]+\"\s*:", "CeTZ module imported into a document: use the bricks (only `#import \"@preview/cetz:…\"` for cetz.canvas)"),
     (r'#import\s+"[^"]*figures/[^"]*"', "drawing code imported from another figure: put it in cetz-meca"),
     (r"(?<![\w.-])(sx|sy)\s*(=|:)", "hand-made scale (sx, sy): describe the graph in data coordinates with plot (family plots)"),
@@ -209,6 +209,18 @@ def check_gallery(bricks):
             if b["family"] not in NOT_DRAWN and n not in PURE and not re.search(rf"(?<![\w.-]){re.escape(n)}\(", code)]
 
 
+def check_readme(bricks):
+    """Every brick appears in the family table of README.md (and the table names no unknown brick)."""
+    rows = [l for l in (ROOT / "README.md").read_text(encoding="utf-8").split("\n") if re.match(r"\| [a-z]+ \| `", l)]
+    listed = {n: l.split("|")[1].strip() for l in rows for n in re.findall(r"`([a-z][\w-]*)`", l)}
+    errors = [f"README.md: `{n}` ({b['family']}) is missing from the family table" for n, b in bricks.items()
+              if b["family"] not in NOT_DRAWN and n not in listed]
+    errors += [f"README.md: family table lists `{n}`, which is not a brick" for n in listed if n not in bricks]
+    errors += [f"README.md: `{n}` is listed under {f}, its family is {bricks[n]['family']}" for n, f in listed.items()
+               if n in bricks and f != bricks[n]["family"]]
+    return errors
+
+
 def figure_files(dirs):
     return [f for d in dirs for f in sorted(Path(d).rglob("*.typ"))]
 
@@ -377,7 +389,7 @@ def main():
     text = generate(bricks, usage, out)
     if lint:
         e2, warnings = check_figures(figs, bricks)
-        errors += e2 + check_comments(bricks) + check_gallery(bricks) + check_examples(bricks)
+        errors += e2 + check_comments(bricks) + check_gallery(bricks) + check_readme(bricks) + check_examples(bricks)
         for w in warnings:
             print("warning:", w)
         for e in errors:
