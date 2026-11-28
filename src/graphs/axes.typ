@@ -17,8 +17,8 @@
 // sig: axes(o, lx, up, down: 0, left: 0, x: none, y: none, gap: 0.08, style: "stroke", weight: "normal")
 // anchors: -
 // uses: axis
-// variants: graph axes (long, down > 0 for negative values) or a small reference frame (triad) ; left = x axis start before o
-// alias: repère, axes, trièdre, référentiel, système d'axes, coordinate system, frame, triad
+// variants: graph axes (long, down > 0 for negative values) (a reference frame with oblique or out-of-plane vectors: triad) ; left = x axis start before o
+// alias: repère, axes, référentiel, système d'axes, axes de graphe, coordinate system, frame, graph axes
 // ex: axes((0, 0), 5, 2, x: $t$, y: $u$)
 #let axes(o, lx, up, down: 0, left: 0, x: none, y: none, gap: 0.08, style: "stroke", weight: "normal") = {
   let (a, b) = _xy(o, "axes")

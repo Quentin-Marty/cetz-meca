@@ -14,14 +14,22 @@
 }
 
 // brick: fn-series | family: plots
-// sig: fn-series(f, domain: auto, n: 200, style: auto, weight: auto, dash: auto, label: none, from: 1)
+// sig: fn-series(f, domain: auto, breaks: (), n: 200, style: auto, weight: auto, dash: auto, label: none, from: 1)
 // anchors: -
 // uses: -
-// variants: y = f(x) ; f may return none (break) ; domain = (x0, x1), default the whole x axis ; poles break the curve by themselves ; style auto = theme cycle ; from = step of appearance
-// alias: courbe, fonction, série, tracé de fonction, y = f(x), function series, curve, line plot
-// ex: plot(x: (min: 0, max: 6), y: (min: -1, max: 1), fn-series(calc.sin))
-#let fn-series(f, domain: auto, n: 200, style: auto, weight: auto, dash: auto, label: none, from: 1) = _line(
-  p => (_xs(p, domain, n).map(x => (x, f(x))),), style, weight, dash, label, from, true)
+// variants: y = f(x) ; f may return none (break) ; domain = (x0, x1), default the whole x axis ; breaks = abscissas of jumps (piecewise function, interface): the curve is cut there and each side sampled up to its one-sided limit ; poles break the curve by themselves ; style auto = theme cycle ; from = step of appearance
+// alias: courbe, fonction, série, tracé de fonction, y = f(x), fonction par morceaux, discontinuité, saut, function series, curve, line plot, piecewise, jump
+// ex: plot(x: (min: 0, max: 6), y: (min: -1, max: 1), fn-series(calc.sin)); plot(x: (min: 0, max: 2), y: (min: 0, max: 2), fn-series(x => if x < 1 { x } else { 2 - x / 2 }, breaks: (1,)))
+#let fn-series(f, domain: auto, breaks: (), n: 200, style: auto, weight: auto, dash: auto, label: none, from: 1) = _line(
+  p => {
+    let (d0, d1) = if domain == auto { (p.xa.min, p.xa.max) } else { domain }
+    let cuts = (d0, ..breaks.filter(b => d0 < b and b < d1).sorted(), d1)
+    let eps = 1e-9 * calc.abs(d1 - d0)
+    range(cuts.len() - 1).map(i => {
+      let (lo, hi) = (cuts.at(i) + if i > 0 { eps } else { 0 }, cuts.at(i + 1) - if i < cuts.len() - 2 { eps } else { 0 })
+      _xs(p, (lo, hi), calc.max(2, int(n * (hi - lo) / (d1 - d0)))).map(x => (x, f(x)))
+    })
+  }, style, weight, dash, label, from, true)
 
 // brick: param-series | family: plots
 // sig: param-series(f, t0, t1, n: 200, style: auto, weight: auto, dash: auto, label: none, from: 1)
