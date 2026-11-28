@@ -52,6 +52,10 @@
     mark-series(((-1, 0), (0, 0)), mark: "cross"),
     annotate: p => plot-label(p, -0.5, 0, [$-1 slash 2$], anchor: "south-east", offset: (-0.08, 0.08)),
   )),
+  ("fn-series: breaks (piecewise function with a jump)", plot(size: "half", legend: none,
+    x: (min: 0, max: 2, ticks: 0.5, label: $r$), y: (min: 0, max: 1.5, ticks: 0.5, label: $sigma$),
+    fn-series(x => if x <= 1 { 0.2 + 0.3 * x } else { 1.6 - 0.4 * x }, breaks: (1,)),
+    annotate: p => plot-vline(p, 1))),
 )
 
 #grid(columns: 2, column-gutter: 1.2cm, row-gutter: 0.8cm,

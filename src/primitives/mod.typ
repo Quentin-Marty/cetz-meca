@@ -12,3 +12,4 @@
 #import "tick.typ": tick
 #import "curves.typ": curve, bend, smooth
 #import "callout.typ": callout
+#import "hatch.typ": hatch
