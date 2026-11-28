@@ -7,9 +7,9 @@
 // (French aliases: ecran, impression, nb). Custom theme: `set-theme(my-theme)` at the start of a
 // CeTZ canvas — it is stored in the canvas context, which every primitive reads when it draws.
 //
-// A theme = a dictionary with one entry (c: colour, dash: pattern[, deco: "zigzag"|"wave"|"coil"])
+// A theme = a dictionary with one entry (c: colour, dash: pattern[, deco: "zigzag"|"wave"|"coil"][, t: fill colour])
 // per style below; optional keys: `weights` (thicknesses), `paper` (background colour),
-// `flat-tint` (one fill colour for every tint, e.g. for black and white), `text-paint` (one colour for every
+// `flat-tint` (fill colour of every style without its own `t`, e.g. for black and white), `text-paint` (one colour for every
 // label, used by tools/overlap.py).
 //   stroke     ordinary lines, axes, outlines
 //   guide      construction lines, grids, reminders
@@ -43,23 +43,24 @@
   screen: _screen,
   // Colour print: same styles, darker shades (readable on paper).
   print: _screen.pairs().map(((k, v)) => (k, if k == "cycle" { v } else { (c: v.c.darken(25%), dash: v.dash) })).to-dict(),
-  // Strict black and white: grey levels + dash patterns to tell styles apart.
+  // Strict black and white: grey levels + dash patterns to tell styles apart ; one fill grey per accent
+  // (two filled regions of different styles stay distinct).
   bw: (
     flat-tint: luma(225),
     stroke: (c: black, dash: none),
     guide: (c: luma(170), dash: none),
     dimension: (c: luma(80), dash: none),
-    accent-1: (c: luma(90), dash: none),
-    accent-2: (c: luma(60), dash: "dashed"),
-    accent-3: (c: black, dash: none),
-    accent-4: (c: black, dash: none),
-    accent-5: (c: luma(120), dash: none),
-    accent-6: (c: luma(60), dash: none),
-    accent-7: (c: luma(60), dash: "dotted"),
-    accent-8: (c: luma(60), dash: none),
-    accent-9: (c: luma(200), dash: none),
-    accent-10: (c: luma(160), dash: none),
-    accent-11: (c: luma(80), dash: none),
+    accent-1: (c: luma(90), dash: none, t: luma(210)),
+    accent-2: (c: luma(60), dash: "dashed", t: luma(238)),
+    accent-3: (c: black, dash: none, t: luma(246)),
+    accent-4: (c: black, dash: none, t: luma(200)),
+    accent-5: (c: luma(120), dash: none, t: luma(188)),
+    accent-6: (c: luma(60), dash: none, t: luma(216)),
+    accent-7: (c: luma(60), dash: "dotted", t: luma(232)),
+    accent-8: (c: luma(60), dash: none, t: luma(196)),
+    accent-9: (c: luma(200), dash: none, t: luma(242)),
+    accent-10: (c: luma(160), dash: none, t: luma(220)),
+    accent-11: (c: luma(80), dash: none, t: luma(205)),
     cycle: (("accent-3", none), ("accent-3", "dashed"), ("accent-6", "dotted"), ("accent-1", "dash-dotted"), ("accent-5", "densely-dashed")),
   ),
 )
