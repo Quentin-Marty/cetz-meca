@@ -5,7 +5,7 @@ Typst package of CeTZ bricks for mechanics diagrams. Public project: code, comme
 
 ## ABSOLUTE RULE — every brick lives here, and only here
 This repository is the **single source of truth** of the bricks. Any project that uses them (for instance
-the course base `/mnt/ntfs/Work/base`, which imports `@local/cetz-meca:0.1.0`) must never define a brick,
+a course repository that imports `@local/cetz-meca:0.1.0`) must never define a brick,
 a drawing function or a graphic motif of its own, not even provisionally or for a rare case.
 1. Before drawing anything, search: `just briques <word>` (French or English) and reuse.
 2. A brick, a variant or an option is missing, or a motif appears twice → **add it here**, following

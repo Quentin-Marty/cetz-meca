@@ -9,3 +9,4 @@ __pycache__/
 # theme variants are regenerated on demand (`just gallery bw`)
 /gallery/*-bw.png
 /gallery/*-print.png
+.claude/
