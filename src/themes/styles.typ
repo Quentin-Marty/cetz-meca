@@ -60,12 +60,13 @@
 // sig: tint(style, theme: theme)
 // anchors: -
 // uses: ink
-// variants: light fill of a style (flat grey in black and white)
+// variants: light fill of a style (theme key t of the style, else flat-tint, else the colour lightened ; one grey per accent in black and white)
 // alias: aplat, remplissage, fill, background
 // ex: tag((0, 0), box(fill: tint("accent-5"), inset: 2pt)[zone])
 #let tint(style, theme: theme) = {
+  let own = _style(style, theme).at("t", default: none)
   let flat = theme.at("flat-tint", default: none)
-  if flat != none { flat } else { ink(style, theme: theme).lighten(72%) }
+  if own != none { own } else if flat != none { flat } else { ink(style, theme: theme).lighten(72%) }
 }
 
 // Plain background (hides what is behind, e.g. faces in perspective).
@@ -78,15 +79,3 @@
 // ex: tag((0, 0), box(fill: paper-of(theme), inset: 2pt)[x])
 #let paper-of(theme) = theme.at("paper", default: white)
 #let paper = paper-of(theme)
-
-// Cyclic style no. k (k >= 0), for "one colour per element".
-#let _series = ("accent-9", "accent-10", "accent-5", "accent-11")
-// brick: series | family: themes
-// sig: series(k)
-// anchors: -
-// uses: -
-// variants: cyclic accent no. k (one colour per element)
-// alias: série, couleur par élément, cycle, series, palette
-// ex: trace((0, 0), (1, 0), style: series(2))
-#let series(k) = _series.at(calc.rem(k, 4))
-
