@@ -9,7 +9,7 @@ carry **no colour and no thickness**: they ask for a neutral *style* (`"stroke"`
 *weight* (`"thin"`, `"thick"`…), and a theme decides what they look like. The same figure therefore prints
 correctly on screen, on paper and in strict black and white.
 
-![Catalogue of the bricks](gallery/catalogue.png)
+![Catalogue of the bricks](https://raw.githubusercontent.com/Quentin-Marty/cetz-meca/master/gallery/catalogue.png)
 
 ## Installation
 
@@ -30,11 +30,11 @@ and import `@local/cetz-meca:0.1.0` instead.
 
 ## Examples
 
-Each example is a complete file in [`gallery/`](gallery/) (preamble: the two imports above).
+Each example is a complete file in [`gallery/`](https://raw.githubusercontent.com/Quentin-Marty/cetz-meca/master/gallery/) (preamble: the two imports above).
 
 ### Damped oscillator and free-body diagram
 
-![Damped oscillator and free-body diagram](gallery/oscillator.png)
+![Damped oscillator and free-body diagram](https://raw.githubusercontent.com/Quentin-Marty/cetz-meca/master/gallery/oscillator.png)
 
 ```typ
 // Damped single-degree-of-freedom oscillator, with its free-body diagram.
@@ -56,7 +56,7 @@ Each example is a complete file in [`gallery/`](gallery/) (preamble: the two imp
 
 ### Cantilever with tip mass, spring support and distributed load
 
-![Cantilever with tip mass, spring support and distributed load](gallery/cantilever.png)
+![Cantilever with tip mass, spring support and distributed load](https://raw.githubusercontent.com/Quentin-Marty/cetz-meca/master/gallery/cantilever.png)
 
 ```typ
 // Cantilever beam with a tip mass, an intermediate spring support and a distributed load.
@@ -74,7 +74,7 @@ Each example is a complete file in [`gallery/`](gallery/) (preamble: the two imp
 
 ### Mode shapes of a string and of a simply supported beam
 
-![Mode shapes of a string and of a simply supported beam](gallery/modes.png)
+![Mode shapes of a string and of a simply supported beam](https://raw.githubusercontent.com/Quentin-Marty/cetz-meca/master/gallery/modes.png)
 
 ```typ
 // First three modes of a taut string and of a simply supported beam.
@@ -96,7 +96,7 @@ Each example is a complete file in [`gallery/`](gallery/) (preamble: the two imp
 
 ### Coupled inverted pendulums
 
-![Coupled inverted pendulums](gallery/towers.png)
+![Coupled inverted pendulums](https://raw.githubusercontent.com/Quentin-Marty/cetz-meca/master/gallery/towers.png)
 
 ```typ
 // Two inverted pendulums coupled by a spring, with dimensions and angles.
@@ -114,7 +114,7 @@ Each example is a complete file in [`gallery/`](gallery/) (preamble: the two imp
 
 ### Block diagram
 
-![Block diagram](gallery/workflow.png)
+![Block diagram](https://raw.githubusercontent.com/Quentin-Marty/cetz-meca/master/gallery/workflow.png)
 
 ```typ
 // Block diagram of a model-updating loop.
@@ -147,7 +147,7 @@ Each example is a complete file in [`gallery/`](gallery/) (preamble: the two imp
   #cetz.canvas({ set-theme(my-theme); force((0, 0), 1.5, label: $F$, style: "accent-2") })
   ```
 
-  ![Built-in and custom theme](gallery/custom-theme.png)
+  ![Built-in and custom theme](https://raw.githubusercontent.com/Quentin-Marty/cetz-meca/master/gallery/custom-theme.png)
 - **Decoration**: a style may add `deco: "zigzag" | "wave" | "coil"` to decorate its lines.
 - Outside a canvas, `ink(style)`, `pen(style, weight)` and `tint(style)` give the colour, stroke and
   light fill of a style in the built-in theme (for text colours, for instance).
@@ -192,7 +192,7 @@ Measured data: `data-series(csv("data/<id>.csv"))` (the file sits next to the fi
 | frequency bands, ranges | `span-series`, `plot-band` |
 | parametric curve, complex plane | `plot` + `param-series`, `equal: true`, `frame: "cross"` |
 
-Gallery: [`gallery/plots.typ`](gallery/plots.typ). The engine (`scale`, `coords`, `frame`, `legend`) is
+Gallery: [`gallery/plots.typ`](https://raw.githubusercontent.com/Quentin-Marty/cetz-meca/master/gallery/plots.typ). The engine (`scale`, `coords`, `frame`, `legend`) is
 internal: documents only call the bricks above, so it can be replaced without touching them.
 
 ## Bricks
@@ -202,13 +202,13 @@ by a normalised comment (signature, anchors, used bricks, variants, French and E
 
 | family | bricks |
 |---|---|
-| primitives | `arc-arrow`, `arrow`, `callout`, `curve`, `bend`, `smooth`, `ground`, `guide`, `node`, `cross`, `ellipse`, `band`, `rectangle`, `spiral`, `tag`, `tick`, `trace`, `zigzag` |
+| primitives | `arc-arrow`, `arrow`, `callout`, `curve`, `bend`, `smooth`, `ground`, `guide`, `node`, `cross`, `ellipse`, `band`, `rectangle`, `hatch`, `spiral`, `tag`, `tick`, `trace`, `zigzag` |
 | elements | `linear-element`, `spring`, `damper`, `spring-damper`, `block-element`, `wheel`, `mass`, `point-mass` |
 | supports | `fixed-support`, `hinge`, `beam-cut`, `simple-support`, `roller-support`, `torsion-spring` |
-| structures | `beam`, `supported-beam`, `frame` |
-| actions | `arc-label`, `moment`, `distributed-load`, `labeled-arrow`, `force` |
+| structures | `beam`, `supported-beam`, `frame`, `curved-beam`, `cylinder`, `tube-section` |
+| actions | `arc-label`, `moment`, `distributed-load`, `beam-load`, `radial-load`, `stress-element`, `labeled-arrow`, `force` |
 | dimensions | `angle-mark`, `dimension`, `displacement` |
-| graphs | `axis`, `axes`, `discrete-mode`, `mode-shape`, `plot-frame` |
+| graphs | `axis`, `axes`, `triad`, `normal-axis`, `discrete-mode`, `mode-shape`, `plot-frame` |
 | plots | `plot`, `time-plot`, `freq-plot`, `transfer-plot`, `stem-plot`, `plot-stack` ; series `fn-series`, `param-series`, `envelope-series`, `data-series`, `stem-series`, `span-series`, `mark-series` ; annotations `plot-point`, `plot-peak`, `plot-vline`, `plot-hline`, `plot-label`, `plot-dim`, `plot-band` ; `plot-pt`, `plot-x`, `plot-y`, `num`, `db` |
 | blocks | `flow-box`, `flow-arrow` |
 | matrices | `matrix-grid`, `matrix-block` |

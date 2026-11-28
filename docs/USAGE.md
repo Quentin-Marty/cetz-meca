@@ -13,7 +13,7 @@ Brick contents (signatures, anchors, variants, examples) are **not** repeated he
    ("documents" column of the index).
 4. Write the document with **only** brick calls, their assembly (coordinates, loops, computations) and
    labels. No raw CeTZ (`line`, `rect`, `circle`, `content`…, nor `cetz.draw.rect(…)`; only `cetz.canvas` and the
-   assembly transforms `scale`, `translate`, `rotate`, `set-origin`, `group`, `on-layer`), no local drawing function, no drawing
+   assembly transforms `scale`, `translate`, `set-origin`, `group`, `on-layer`; a brick that must be turned needs an option such as `angle:`), no local drawing function, no drawing
    imported from another document.
 5. Render and compare with the source; fix.
 
