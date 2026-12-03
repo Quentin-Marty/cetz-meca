@@ -71,7 +71,7 @@ plot(x: (min: 0, max: 3, label: $beta$), y: (min: 0.1, max: 100, scale: "log"),
 - Series: `fn-series`, `param-series`, `envelope-series`, `data-series`, `stem-series`, `span-series`,
   `mark-series`. Without `style:` they follow the theme cycle.
 - Annotations: `plot-point`, `plot-peak`, `plot-vline`, `plot-hline`, `plot-label`, `plot-dim`,
-  `plot-band`; any brick at `plot-pt(p, x, y)`. Decimal comma: `num(v)`.
+  `plot-band`, `plot-area`; any brick at `plot-pt(p, x, y)`. Decimal comma: `num(v)`.
 - Which brick for which graph: table in `README.md` ("Graphs in data coordinates").
 
 ## 6. Measured data (CSV)

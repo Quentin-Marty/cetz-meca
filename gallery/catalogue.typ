@@ -80,6 +80,8 @@
   ("beam-load: downward, upward", { beam((0, 0), (2.4, 0)); beam-load((0, 0), 2.4, label: $p$, style: "accent-2"); beam((3.0, 0), (5.4, 0)); beam-load((3.0, 0), 2.4, h: -0.6, label: $q$, style: "accent-2") }),
   ("hatch: 45deg, 135deg, outline", { hatch((0, 0), (1.1, 0.6)); hatch((1.3, 0), (2.4, 0.6), angle: 135deg, outline: true) }),
   ("tube-section, guide: dash-dotted", { guide((-0.2, 0), (2.6, 0), dash: "dash-dotted"); tube-section((0, 0), 2.4, 0.25, 0.5, angle: 135deg, bore-ends: (false, true)); tube-section((0, 0), 2.4, 0.12, 0.25) }),
+  ("lattice: oblique, planes", { lattice((0, 0), a1: (0.8, 0), a2: (0.3, 0.7), i: (0, 3), j: (0, 2), planes: true, overhang: 0.3) }),
+  ("lattice: square, skip", { lattice((0, 0), a1: (0.6, 0), a2: (0, 0.6), i: (0, 4), j: (0, 2), skip: ((2, 1),), fill: "tint", outline: "normal") }),
 )
 
 #grid(

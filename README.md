@@ -190,6 +190,7 @@ Measured data: `data-series(csv("data/<id>.csv"))` (the file sits next to the fi
 | several records with a common time axis, signal and spectrum side by side | `plot-stack` (`dir: "column"` or `"row"`) |
 | measured points (csv) | `data-series`, `mark-series` |
 | frequency bands, ranges | `span-series`, `plot-band` |
+| tinted area (under a curve, balance of areas) | `plot-area` |
 | parametric curve, complex plane | `plot` + `param-series`, `equal: true`, `frame: "cross"` |
 
 Gallery: [`gallery/plots.typ`](https://raw.githubusercontent.com/Quentin-Marty/cetz-meca/master/gallery/plots.typ). The engine (`scale`, `coords`, `frame`, `legend`) is
@@ -205,11 +206,11 @@ by a normalised comment (signature, anchors, used bricks, variants, French and E
 | primitives | `arc-arrow`, `arrow`, `callout`, `curve`, `bend`, `smooth`, `ground`, `guide`, `node`, `cross`, `ellipse`, `band`, `rectangle`, `hatch`, `spiral`, `tag`, `tick`, `trace`, `zigzag` |
 | elements | `linear-element`, `spring`, `damper`, `spring-damper`, `block-element`, `wheel`, `mass`, `point-mass` |
 | supports | `fixed-support`, `hinge`, `beam-cut`, `simple-support`, `roller-support`, `torsion-spring` |
-| structures | `beam`, `supported-beam`, `frame`, `curved-beam`, `cylinder`, `tube-section` |
+| structures | `beam`, `supported-beam`, `frame`, `curved-beam`, `cylinder`, `tube-section`, `lattice` |
 | actions | `arc-label`, `moment`, `distributed-load`, `beam-load`, `radial-load`, `stress-element`, `labeled-arrow`, `force` |
 | dimensions | `angle-mark`, `dimension`, `displacement` |
 | graphs | `axis`, `axes`, `triad`, `normal-axis`, `discrete-mode`, `mode-shape`, `plot-frame` |
-| plots | `plot`, `time-plot`, `freq-plot`, `transfer-plot`, `stem-plot`, `plot-stack` ; series `fn-series`, `param-series`, `envelope-series`, `data-series`, `stem-series`, `span-series`, `mark-series` ; annotations `plot-point`, `plot-peak`, `plot-vline`, `plot-hline`, `plot-label`, `plot-dim`, `plot-band` ; `plot-pt`, `plot-x`, `plot-y`, `num`, `db` |
+| plots | `plot`, `time-plot`, `freq-plot`, `transfer-plot`, `stem-plot`, `plot-stack` ; series `fn-series`, `param-series`, `envelope-series`, `data-series`, `stem-series`, `span-series`, `mark-series` ; annotations `plot-point`, `plot-peak`, `plot-vline`, `plot-hline`, `plot-label`, `plot-dim`, `plot-band`, `plot-area` ; `plot-pt`, `plot-x`, `plot-y`, `num`, `db` |
 | blocks | `flow-box`, `flow-arrow` |
 | matrices | `matrix-grid`, `matrix-block` |
 | assemblies | `coupled-pendulums`, `footbridge`, `inverted-pendulum`, `lumped-mast`, `mass-chain`, `sprung-bar` |

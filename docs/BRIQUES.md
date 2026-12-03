@@ -18,13 +18,13 @@ Usual convention (local aliases in a document, never in the library): accent-1 k
 | `ground` | `ground(..pts, side: "right", spacing: 0.35, n: auto, t: 0.2, style: "stroke", weight: "medium")` | – | coupled-pendulums, lumped-mast, mass-chain, sprung-bar, mode-shape, cylinder, frame, fixed-support, simple-support, roller-support, torsion-spring | 2 (cantilever, catalogue) |
 | `guide` | `guide(..pts, style: "guide", weight: "thin", dash: "dashed")` | trace | inverted-pendulum, lumped-mast, sprung-bar, displacement, discrete-mode, mode-shape, plot-frame, matrix-grid, unbalanced-disc, plot-point, plot-vline, plot-hline, callout, frame | 1 (catalogue) |
 | `hatch` | `hatch(p, q, angle: 45deg, spacing: 0.2, outline: false, outline-weight: "normal", style: "stroke", weight: "thin")` | trace | tube-section | 1 (catalogue) |
-| `node` | `node(c, r: 0.1, style: "accent-4", fill: true, outline: none, dash: auto, label: none, anchor: "south", gap: 0.05, label-style: none)` | tag | lumped-mast, sprung-bar, wheel, point-mass, discrete-mode, mode-shape, normal-axis, unbalanced-disc, plot-point, stem-series, mark-series, callout, curved-beam, hinge | 1 (catalogue) |
+| `node` | `node(c, r: 0.1, style: "accent-4", fill: true, outline: none, dash: auto, label: none, anchor: "south", gap: 0.05, label-style: none)` | tag | lumped-mast, sprung-bar, wheel, point-mass, discrete-mode, mode-shape, normal-axis, unbalanced-disc, plot-point, stem-series, mark-series, callout, curved-beam, lattice, hinge | 1 (catalogue) |
 | `rectangle` | `rectangle(p, q, angle: 0deg, style: "stroke", weight: "normal", fill: none, radius: 0, dash: auto)` | band | stress-element, footbridge, flow-box, mass, plot-frame, matrix-block, plot-band, span-series, frame | 1 (catalogue) |
 | `smooth` | `smooth(..pts, close: false, fill: none, style: "stroke", weight: "medium", dash: auto)` | – | – | 1 (catalogue) |
 | `spiral` | `spiral(c, r0: 0.08, r1: 0.58, turns: 2, start: -90deg, n: 120, style: "stroke", weight: "medium")` | trace | torsion-spring | 1 (catalogue) |
-| `tag` | `tag(p, body, style: none, anchor: "center", offset: (0, 0), size: none, angle: 0deg, padding: 0)` | – | arc-label, beam-load, labeled-arrow, stress-element, footbridge, flow-box, flow-arrow, linear-element, mass, point-mass, discrete-mode, normal-axis, plot-frame, matrix-grid, unbalanced-disc, plot-label, plot-band, plot-vline, plot-hline, plot, callout, node, tick, supported-beam, curved-beam, tube-section, torsion-spring | 3 (cantilever, catalogue, modes) |
+| `tag` | `tag(p, body, style: none, anchor: "center", offset: (0, 0), size: none, angle: 0deg, padding: 0)` | – | arc-label, beam-load, labeled-arrow, stress-element, footbridge, flow-box, flow-arrow, linear-element, mass, point-mass, discrete-mode, normal-axis, plot-frame, matrix-grid, unbalanced-disc, plot-label, plot-band, plot-area, plot-vline, plot-hline, plot, callout, node, tick, supported-beam, curved-beam, tube-section, torsion-spring | 3 (cantilever, catalogue, modes) |
 | `tick` | `tick(p, dir: "x", l: 0.07, label: none, gap: 0.15, size: none, style: "stroke", weight: "thin")` | trace, tag | – | 1 (catalogue) |
-| `trace` | `trace(..pts, style: "stroke", weight: "normal", dash: auto, close: false, fill: none)` | – | distributed-load, footbridge, inverted-pendulum, mass-chain, block-element, linear-element, damper, discrete-mode, normal-axis, plot-frame, housing, pedestal, plot, stem-series, curve, guide, hatch, cross, spiral, tick, zigzag, beam, curved-beam, cylinder, frame, tube-section, simple-support, torsion-spring | 1 (catalogue) |
+| `trace` | `trace(..pts, style: "stroke", weight: "normal", dash: auto, close: false, fill: none)` | – | distributed-load, footbridge, inverted-pendulum, mass-chain, block-element, linear-element, damper, discrete-mode, normal-axis, plot-frame, housing, pedestal, plot-area, plot, stem-series, curve, guide, hatch, cross, spiral, tick, zigzag, beam, curved-beam, cylinder, frame, lattice, tube-section, simple-support, torsion-spring | 1 (catalogue) |
 | `zigzag` | `zigzag(a, b, n: 5, h: 0.22, margin: 0.18, style: "stroke", weight: "normal")` | trace | spring, beam-cut | 1 (catalogue) |
 
 ## elements
@@ -59,6 +59,7 @@ Usual convention (local aliases in a document, never in the library): accent-1 k
 | `curved-beam` | `curved-beam(c, r, start, stop, e: 0.7, tilt: 0.3, at: 0.5, s-label: none, section-label: none, point-label: none, point-anchor: "north-west", style: "stroke", weight: "normal", id: none)` | trace, ellipse, arrow, node, tag | – | 1 (catalogue) |
 | `cylinder` | `cylinder(c, r, h, r2: auto, angle: 90deg, tilt: 0.3, top: "solid", sections: (), clamped: false, style: "stroke", weight: "normal", id: none)` | trace, ellipse, ground | – | 1 (catalogue) |
 | `frame` | `frame(o, w, h, drifts: (0,), floor: "beam", base: "feet", column-weight: "thick", floor-weight: "thick", rest: false, ground-x: auto, slab-style: "accent-1", style: "stroke")` | trace, bend, rectangle, ground, guide | – | 1 (catalogue) |
+| `lattice` | `lattice(o, a1: (1, 0), a2: (0, 1), i: (0, 3), j: (0, 2), skip: (), r: 0.07, planes: false, overhang: 0.5, style: "accent-4", fill: true, outline: none, plane-style: "stroke", plane-weight: "thick")` | node, trace | – | 1 (catalogue) |
 | `supported-beam` | `supported-beam(a, l, left: "fixed", right: "free", e: 0.18, width: 1.7, t: 0.2, spacing: 0.22, labels: (none, none), label-anchors: ("south-east", "south-west"), gap: 0.08, style: "stroke", weight: "normal", fill: "guide", dash: auto, id: none)` | beam, fixed-support, simple-support, roller-support, tag | – | 2 (cantilever, catalogue) |
 | `tube-section` | `tube-section(a, l, ri, re, angle: 45deg, spacing: 0.2, bore-ends: (true, true), label: none, gap: 0.08, style: "stroke", weight: "normal", id: none)` | hatch, trace, tag | – | 1 (catalogue) |
 
@@ -108,20 +109,21 @@ Usual convention (local aliases in a document, never in the library): accent-1 k
 | `num` | `num(v, digits: 4)` | – | – | 1 (plots) |
 | `param-series` | `param-series(f, t0, t1, n: 200, style: auto, weight: auto, dash: auto, label: none, from: 1)` | – | – | 1 (plots) |
 | `plot` | `plot(..series, x: (min: 0, max: 1), y: (:), size: "full", origin: (0, 0), frame: auto, equal: false, grid: auto, legend: auto, title: none, weight: "medium", step: none, from: 1, name: none, annotate: none, share: false)` | trace, tag, reveal | time-plot, freq-plot, stem-plot, plot-stack | 1 (plots) |
+| `plot-area` | `plot-area(p, pts, style: "accent-5", weight: none, label: none, at: auto, anchor: "center")` | trace, tag, plot-pt | – | 1 (plots) |
 | `plot-band` | `plot-band(p, x1, x2, label: none, style: "accent-5", weight: "normal", dash: auto, fill: none)` | rectangle, tag, plot-x | – | 1 (plots) |
 | `plot-dim` | `plot-dim(p, x1, x2, y, label, scale: 0.6, ..dimension options)` | dimension, plot-pt | – | 1 (plots) |
 | `plot-hline` | `plot-hline(p, y, label: none, x0: none, x1: none, side: "east", style: "guide", weight: "thin", dash: "dashed")` | guide, tag, plot-x, plot-y | – | 1 (plots) |
 | `plot-label` | `plot-label(p, x, y, body, anchor: "center", offset: (0, 0), style: none, size: none)` | tag, plot-pt | – | 1 (plots) |
 | `plot-peak` | `plot-peak(p, x, y, label, at: (0.6, 0.5), r: 0.14, style: "accent-4")` | callout, plot-pt | – | 1 (plots) |
 | `plot-point` | `plot-point(p, x, y, label: none, anchor: "south-west", drop: none, r: 0.09, style: "accent-4", fill: true)` | node, guide, plot-pt | – | 1 (plots) |
-| `plot-pt` | `plot-pt(p, x, y)` | plot-x, plot-y | plot-label, plot-dim, plot-point, plot-peak, stem-series, mark-series | 0 |
+| `plot-pt` | `plot-pt(p, x, y)` | plot-x, plot-y | plot-label, plot-dim, plot-area, plot-point, plot-peak, stem-series, mark-series | 0 |
 | `plot-stack` | `plot-stack(..items, dir: "column", base: plot, size: "full", gap: auto, share-x: true, step: none, origin: (0, 0))` | plot | – | 1 (plots) |
 | `plot-vline` | `plot-vline(p, x, label: none, y0: none, y1: none, style: "guide", weight: "thin", dash: "dashed")` | guide, tag, plot-x, plot-y | – | 1 (plots) |
 | `plot-x` | `plot-x(p, v)` | – | plot-band, plot-vline, plot-hline, plot-pt, span-series | 0 |
 | `plot-y` | `plot-y(p, v)` | – | plot-vline, plot-hline, plot-pt, span-series | 0 |
 | `span-series` | `span-series(spans, thickness: 0.34, style: auto, weight: "thin", dash: auto, label: none, from: 1)` | rectangle, plot-x, plot-y | – | 1 (plots) |
 | `stem-plot` | `stem-plot(..series, x: (min:, max:), y: …, …plot options)` | plot | – | 1 (plots) |
-| `stem-series` | `stem-series(pts, base: 0, mark: true, r: 0.07, style: auto, weight: "medium", label: none, from: 1)` | trace, node, plot-pt | – | 1 (plots) |
+| `stem-series` | `stem-series(pts, base: 0, mark: true, r: 0.07, style: auto, weight: "medium", dash: auto, label: none, from: 1)` | trace, node, plot-pt | – | 1 (plots) |
 | `time-plot` | `time-plot(..series, x: (min:, max:), y: …, …plot options)` | plot | – | 1 (plots) |
 | `transfer-plot` | `transfer-plot(..series, log: false, x: (min:, max:), y: (min: dB, max: dB), …plot options)` | freq-plot | – | 1 (plots) |
 
