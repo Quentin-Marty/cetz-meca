@@ -3,8 +3,8 @@
 #import "@preview/cetz:0.5.2"
 #import "../primitives/trace.typ": trace
 #import "../primitives/tag.typ": tag
-#import "scale.typ": _axis, _range, _sizes, _nice, _bad
-#import "coords.typ": plot-pt, _runs, _conv
+#import "scale.typ": _axis, _range, _sizes, _nice, _bad, _title
+#import "coords.typ": plot-pt, _runs, _conv, _box
 #import "../primitives/common.typ": _one-of
 #import "frame.typ": _draw-frame, _numeric, _bases
 #import "legend.typ": _legend
@@ -42,7 +42,7 @@
   p += (base-x: bx, base-y: by)
   let grid = if grid == auto { if kind == "box" { "major" } else { none } } else { grid }
   let (x0, y0) = origin
-  let b = (x0, y0, x0 + w, y0 + h)
+  let b = _box(p)
   let body = cetz.draw.get-ctx(ctx => {
     let cyc = _theme(ctx).at("cycle", default: themes.screen.cycle)
     let k = 0
@@ -72,10 +72,16 @@
       cetz.draw.group(name: "annotations", { cetz.draw.hide(cetz.draw.line((x0, y0), (x0, y0 + h)), bounds: true); annotate(p) })
     }
     if title != none {
-      if annotate == none { tag((x0 + w / 2, top), title, anchor: "south") } else {
+      // arrow axes: the y label sits at the height of the title, above the y axis tip → shift a wide title right of it
+      let ty = if kind == "box" { none } else { _title(ya) }
+      let cx = if ty == none { x0 + w / 2 } else {
+        let (wt, wy) = (cetz.util.measure(ctx, title).at(0), cetz.util.measure(ctx, ty).at(0))
+        calc.max(x0 + w / 2, bx + wy / 2 + 0.35 + wt / 2)
+      }
+      if annotate == none { tag((cx, top), title, anchor: "south") } else {
         cetz.draw.get-ctx(ctx => {
           let (_, n) = cetz.coordinate.resolve(ctx, "annotations.north")
-          tag((x0 + w / 2, calc.max(top, n.at(1) + 0.1)), title, anchor: "south")
+          tag((cx, calc.max(top, n.at(1) + 0.1)), title, anchor: "south")
         })
       }
     }

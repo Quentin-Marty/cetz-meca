@@ -1,10 +1,12 @@
-// src/plots/annotations-extra.typ — more annotations in data coordinates: plot-label, plot-dim, plot-band.
+// src/plots/annotations-extra.typ — more annotations in data coordinates: plot-label, plot-dim, plot-band, plot-area.
 #import "../themes/mod.typ": *
 #import "@preview/cetz:0.5.2"
 #import "../primitives/tag.typ": tag
 #import "../primitives/shapes.typ": rectangle
+#import "../primitives/trace.typ": trace
 #import "../dimensions/dimension.typ": dimension
-#import "coords.typ": plot-pt, plot-x
+#import "../primitives/common.typ": _xy, _add, _mul
+#import "coords.typ": plot-pt, plot-x, _box, _clip-poly
 
 // brick: plot-label | family: plots
 // sig: plot-label(p, x, y, body, anchor: "center", offset: (0, 0), style: none, size: none)
@@ -35,4 +37,27 @@
   let (a, b) = (plot-x(p, x1), plot-x(p, x2))
   cetz.draw.on-layer(-1, rectangle((a, p.o.at(1)), (b, p.o.at(1) + p.h), style: style, weight: weight, dash: dash, fill: fill))
   if label != none { tag(((a + b) / 2, p.o.at(1) + p.h + 0.08), label, style: style, anchor: "south") }
+}
+
+// brick: plot-area | family: plots
+// sig: plot-area(p, pts, style: "accent-5", weight: none, label: none, at: auto, anchor: "center")
+// anchors: -
+// uses: trace, tag, plot-pt
+// variants: closed polygon ((x, y), …) in data coordinates, tinted behind the curves (area under a curve, quantity of matter, balance of two areas) ; weight = outline (none: tint only) ; clipped to the frame ; label at `at` (data point, auto = mean of the visible vertices)
+// alias: aire, surface, zone colorée, région, remplissage, aire sous la courbe, bilan de matière, area, region, shaded area, fill between
+// ex: plot(annotate: p => plot-area(p, ((0.2, 0), (0.5, 0.8), (0.8, 0)), label: [$A$]))
+#let plot-area(p, pts, style: "accent-5", weight: none, label: none, at: auto, anchor: "center") = {
+  if type(pts) != array or pts.len() < 3 { panic("cetz-meca plot-area: pts = at least 3 points (x, y), got " + repr(pts) + ".") }
+  let cs = pts.map(q => {
+    let (x, y) = _xy(q, "plot-area")
+    let c = plot-pt(p, x, y)
+    if c == none { panic("cetz-meca plot-area: the point " + repr(q) + " is undefined on these axes (log axis: x, y > 0).") }
+    c
+  })
+  let poly = _clip-poly(cs, _box(p))
+  if poly.len() >= 3 { cetz.draw.on-layer(-1, trace(..poly, style: style, weight: weight, close: true, fill: style)) }
+  if label != none and (at != auto or poly.len() >= 3) {
+    let c = if at == auto { _mul(poly.fold((0, 0), _add), 1 / poly.len()) } else { plot-pt(p, .._xy(at, "plot-area (at)")) }
+    tag(c, label, style: style, anchor: anchor)
+  }
 }

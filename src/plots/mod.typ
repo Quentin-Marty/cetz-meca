@@ -9,4 +9,4 @@
 #import "presets.typ": time-plot, freq-plot, transfer-plot, stem-plot
 #import "stack.typ": plot-stack
 #import "annotations.typ": plot-point, plot-peak, plot-vline, plot-hline
-#import "annotations-extra.typ": plot-label, plot-dim, plot-band
+#import "annotations-extra.typ": plot-label, plot-dim, plot-band, plot-area

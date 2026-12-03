@@ -5,20 +5,19 @@
 #import "../primitives/markers.typ": node, cross
 #import "../primitives/shapes.typ": rectangle
 #import "../primitives/common.typ": _one-of
-#import "coords.typ": plot-pt, plot-x, plot-y, _seg
+#import "coords.typ": plot-pt, plot-x, plot-y, _seg, _box
 
-#let _box(p) = (p.o.at(0), p.o.at(1), p.o.at(0) + p.w, p.o.at(1) + p.h)
 #let _in(p, c) = c != none and c.at(0) >= p.o.at(0) - 1e-6 and c.at(0) <= p.o.at(0) + p.w + 1e-6 and c.at(1) >= p.o.at(1) - 1e-6 and c.at(1) <= p.o.at(1) + p.h + 1e-6
 
 // brick: stem-series | family: plots
-// sig: stem-series(pts, base: 0, mark: true, r: 0.07, style: auto, weight: "medium", label: none, from: 1)
+// sig: stem-series(pts, base: 0, mark: true, r: 0.07, style: auto, weight: "medium", dash: auto, label: none, from: 1)
 // anchors: -
 // uses: trace, node, plot-pt
-// variants: line spectrum (bars from `base` to each value, dot on top if mark) ; amplitude or phase of Fourier coefficients ; clipped to the frame
+// variants: line spectrum (bars from `base` to each value, dot on top if mark) ; amplitude or phase of Fourier coefficients ; clipped to the frame ; dash = a second family of lines (e.g. peaks of another phase)
 // alias: raies, spectre de raies, diagramme en bâtons, spectre discret, coefficients de Fourier, harmoniques, stem plot, line spectrum, discrete spectrum
 // ex: plot(x: (min: 0, max: 6), y: (min: 0, max: 1), stem-series(range(1, 6).map(n => (n, 1 / n))))
-#let stem-series(pts, base: 0, mark: true, r: 0.07, style: auto, weight: "medium", label: none, from: 1) = (
-  kind: "stem", style: style, weight: weight, dash: auto, label: label, from: from,
+#let stem-series(pts, base: 0, mark: true, r: 0.07, style: auto, weight: "medium", dash: auto, label: none, from: 1) = (
+  kind: "stem", style: style, weight: weight, dash: dash, label: label, from: from,
   draw: (p, s) => for (x, y) in pts {
     let (a, b) = (plot-pt(p, x, base), plot-pt(p, x, y))
     let c = if a == none or b == none { none } else { _seg(a, b, _box(p)) }

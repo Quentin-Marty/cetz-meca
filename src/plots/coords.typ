@@ -1,6 +1,7 @@
 // src/plots/coords.typ — data → canvas conversion of a plot (the object `p` given to `annotate`).
 #import "../themes/mod.typ": *
 #import "scale.typ": _disp, _bad
+#import "../primitives/common.typ": _lerp
 
 // p = (o, w, h, xa, ya, xr, yr, base-x, base-y): frame origin and size, axes, display ranges,
 // canvas position of the y axis line (base-x) and of the x axis line (base-y).
@@ -44,6 +45,26 @@
   if ax.scale == "log" { v => if _bad(v) or v <= 0 { none } else { o + (calc.log(v) - a0) * k } }
   else if ax.scale == "db" { v => if _bad(v) or v == 0 { none } else { o + (20 * calc.log(calc.abs(v)) - a0) * k } }
   else { v => if _bad(v) { none } else { o + (v - a0) * k } }
+}
+
+// Canvas box (x0, y0, x1, y1) of the frame of a plot: the clipping box of series and annotations.
+#let _box(p) = (p.o.at(0), p.o.at(1), p.o.at(0) + p.w, p.o.at(1) + p.h)
+
+// Sutherland–Hodgman: closed polygon pts clipped to the box b (fewer than 3 points = nothing inside).
+#let _clip-poly(pts, b) = {
+  // edges as (axis, bound, keep below): left, right, bottom, top
+  for (k, v, below) in ((0, b.at(0), false), (0, b.at(2), true), (1, b.at(1), false), (1, b.at(3), true)) {
+    let inside(c) = if below { c.at(k) <= v } else { c.at(k) >= v }
+    let out = ()
+    for i in range(pts.len()) {
+      let (p, q) = (pts.at(i), pts.at(calc.rem(i + 1, pts.len())))
+      if inside(p) != inside(q) { out.push(_lerp(p, q, (v - p.at(k)) / (q.at(k) - p.at(k)))) }
+      if inside(q) { out.push(q) }
+    }
+    pts = out
+    if pts.len() == 0 { break }
+  }
+  pts
 }
 
 // Liang–Barsky: part of segment pq inside the box b = (x0, y0, x1, y1), or none.
