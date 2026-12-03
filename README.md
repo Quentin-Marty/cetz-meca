@@ -1,7 +1,8 @@
 # cetz-meca
 
 Composable [CeTZ](https://typst.app/universe/package/cetz) bricks for mechanics diagrams: springs,
-dampers, masses, supports, beams, loads, dimensions, mode shapes, plots and block diagrams.
+dampers, masses, supports, beams, loads, stress states, crystal lattices, dimensions, mode shapes, plots and
+block diagrams.
 
 Every drawing is built from a small set of primitives, so that a motif exists only once: the wheel of a
 cart, the hatching of a fixed support or the head of an arrow are each drawn by a single function. Bricks
@@ -130,6 +131,21 @@ Each example is a complete file in [`gallery/`](https://raw.githubusercontent.co
 })
 ```
 
+### Continuum mechanics: clamped bar, stress state, crystal lattice
+
+![Continuum mechanics: clamped bar, stress state, crystal lattice](https://raw.githubusercontent.com/Quentin-Marty/cetz-meca/master/gallery/continuum.png)
+
+```typ
+// Clamped bar with a cross-section, stress state at a point, crystal lattice.
+#cetz.canvas({
+  cylinder((0, 0), 0.6, 3.2, clamped: true, sections: (1.8,), id: "bar")
+  tag("bar.section-1-plus", $S(z)$, anchor: "north-west", offset: (0.25, -0.2))
+  triad((-2.2, 0), angles: (210deg, 0deg, 90deg), l: (0.5, 0.7, 0.7), labels: ($e_x$, $e_y$, $e_z$))
+  stress-element((4.2, 1.6), 1.2, normal: (1, 0), n: 3, l: 0.5, labels: (x: ($sigma$, $-sigma$)), load-style: "accent-2")
+  lattice((6.6, 0.6), a1: (0.6, 0), a2: (0.25, 0.55), i: (0, 3), j: (0, 3), planes: true, overhang: 0.3)
+})
+```
+
 ## Styles and themes
 
 - **Styles**: `stroke` (outlines, axes), `guide` (construction lines, grids), `dimension` (dimensions),
@@ -192,6 +208,8 @@ Measured data: `data-series(csv("data/<id>.csv"))` (the file sits next to the fi
 | frequency bands, ranges | `span-series`, `plot-band` |
 | tinted area (under a curve, balance of areas) | `plot-area` |
 | parametric curve, complex plane | `plot` + `param-series`, `equal: true`, `frame: "cross"` |
+
+![Graphs in data coordinates](https://raw.githubusercontent.com/Quentin-Marty/cetz-meca/master/gallery/plots.png)
 
 Gallery: [`gallery/plots.typ`](https://raw.githubusercontent.com/Quentin-Marty/cetz-meca/master/gallery/plots.typ). The engine (`scale`, `coords`, `frame`, `legend`) is
 internal: documents only call the bricks above, so it can be replaced without touching them.

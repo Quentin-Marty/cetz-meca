@@ -22,7 +22,7 @@ Usual convention (local aliases in a document, never in the library): accent-1 k
 | `rectangle` | `rectangle(p, q, angle: 0deg, style: "stroke", weight: "normal", fill: none, radius: 0, dash: auto)` | band | stress-element, footbridge, flow-box, mass, plot-frame, matrix-block, plot-band, span-series, frame | 1 (catalogue) |
 | `smooth` | `smooth(..pts, close: false, fill: none, style: "stroke", weight: "medium", dash: auto)` | – | – | 1 (catalogue) |
 | `spiral` | `spiral(c, r0: 0.08, r1: 0.58, turns: 2, start: -90deg, n: 120, style: "stroke", weight: "medium")` | trace | torsion-spring | 1 (catalogue) |
-| `tag` | `tag(p, body, style: none, anchor: "center", offset: (0, 0), size: none, angle: 0deg, padding: 0)` | – | arc-label, beam-load, labeled-arrow, stress-element, footbridge, flow-box, flow-arrow, linear-element, mass, point-mass, discrete-mode, normal-axis, plot-frame, matrix-grid, unbalanced-disc, plot-label, plot-band, plot-area, plot-vline, plot-hline, plot, callout, node, tick, supported-beam, curved-beam, tube-section, torsion-spring | 3 (cantilever, catalogue, modes) |
+| `tag` | `tag(p, body, style: none, anchor: "center", offset: (0, 0), size: none, angle: 0deg, padding: 0)` | – | arc-label, beam-load, labeled-arrow, stress-element, footbridge, flow-box, flow-arrow, linear-element, mass, point-mass, discrete-mode, normal-axis, plot-frame, matrix-grid, unbalanced-disc, plot-label, plot-band, plot-area, plot-vline, plot-hline, plot, callout, node, tick, supported-beam, curved-beam, tube-section, torsion-spring | 4 (cantilever, catalogue, continuum…) |
 | `tick` | `tick(p, dir: "x", l: 0.07, label: none, gap: 0.15, size: none, style: "stroke", weight: "thin")` | trace, tag | – | 1 (catalogue) |
 | `trace` | `trace(..pts, style: "stroke", weight: "normal", dash: auto, close: false, fill: none)` | – | distributed-load, footbridge, inverted-pendulum, mass-chain, block-element, linear-element, damper, discrete-mode, normal-axis, plot-frame, housing, pedestal, plot-area, plot, stem-series, curve, guide, hatch, cross, spiral, tick, zigzag, beam, curved-beam, cylinder, frame, lattice, tube-section, simple-support, torsion-spring | 1 (catalogue) |
 | `zigzag` | `zigzag(a, b, n: 5, h: 0.22, margin: 0.18, style: "stroke", weight: "normal")` | trace | spring, beam-cut | 1 (catalogue) |
@@ -57,9 +57,9 @@ Usual convention (local aliases in a document, never in the library): accent-1 k
 |---|---|---|---|---|
 | `beam` | `beam(a, b, e: 0.18, cut: false, style: "stroke", weight: "normal", fill: "guide", dash: auto, id: none)` | band, trace, beam-cut | sprung-bar, supported-beam | 1 (catalogue) |
 | `curved-beam` | `curved-beam(c, r, start, stop, e: 0.7, tilt: 0.3, at: 0.5, s-label: none, section-label: none, point-label: none, point-anchor: "north-west", style: "stroke", weight: "normal", id: none)` | trace, ellipse, arrow, node, tag | – | 1 (catalogue) |
-| `cylinder` | `cylinder(c, r, h, r2: auto, angle: 90deg, tilt: 0.3, top: "solid", sections: (), clamped: false, style: "stroke", weight: "normal", id: none)` | trace, ellipse, ground | – | 1 (catalogue) |
+| `cylinder` | `cylinder(c, r, h, r2: auto, angle: 90deg, tilt: 0.3, top: "solid", sections: (), clamped: false, style: "stroke", weight: "normal", id: none)` | trace, ellipse, ground | – | 2 (catalogue, continuum) |
 | `frame` | `frame(o, w, h, drifts: (0,), floor: "beam", base: "feet", column-weight: "thick", floor-weight: "thick", rest: false, ground-x: auto, slab-style: "accent-1", style: "stroke")` | trace, bend, rectangle, ground, guide | – | 1 (catalogue) |
-| `lattice` | `lattice(o, a1: (1, 0), a2: (0, 1), i: (0, 3), j: (0, 2), skip: (), r: 0.07, planes: false, overhang: 0.5, style: "accent-4", fill: true, outline: none, plane-style: "stroke", plane-weight: "thick")` | node, trace | – | 1 (catalogue) |
+| `lattice` | `lattice(o, a1: (1, 0), a2: (0, 1), i: (0, 3), j: (0, 2), skip: (), r: 0.07, planes: false, overhang: 0.5, style: "accent-4", fill: true, outline: none, plane-style: "stroke", plane-weight: "thick")` | node, trace | – | 2 (catalogue, continuum) |
 | `supported-beam` | `supported-beam(a, l, left: "fixed", right: "free", e: 0.18, width: 1.7, t: 0.2, spacing: 0.22, labels: (none, none), label-anchors: ("south-east", "south-west"), gap: 0.08, style: "stroke", weight: "normal", fill: "guide", dash: auto, id: none)` | beam, fixed-support, simple-support, roller-support, tag | – | 2 (cantilever, catalogue) |
 | `tube-section` | `tube-section(a, l, ri, re, angle: 45deg, spacing: 0.2, bore-ends: (true, true), label: none, gap: 0.08, style: "stroke", weight: "normal", id: none)` | hatch, trace, tag | – | 1 (catalogue) |
 
@@ -74,7 +74,7 @@ Usual convention (local aliases in a document, never in the library): accent-1 k
 | `labeled-arrow` | `labeled-arrow(a, b\|l, label: none, at: 1, side: 1, anchor: auto, offset: auto, gap: 0.1, label-at: auto, label-style: auto, head: "end", scale: 1, style: "stroke", weight: "normal", dash: auto)` | arrow, tag | force, dimension, displacement, axis | 1 (catalogue) |
 | `moment` | `moment(c, r, start, stop, label: none, head: "end", label-at: auto, anchor: auto, style: "stroke", weight: "medium")` | arc-label | – | 1 (catalogue) |
 | `radial-load` | `radial-load(c, r, n: 8, l: 0.5, from: "outside", start: 0deg, scale: 0.45, style: "stroke", weight: "normal")` | distributed-load | – | 1 (catalogue) |
-| `stress-element` | `stress-element(c, w, h: auto, angle: 0deg, normal: (0, 0), shear: 0, n: 1, l: 0.7, offset: 0.3, labels: (:), gap: 0.1, scale: auto, style: "stroke", load-style: "stroke", weight: "normal", load-weight: "thick")` | rectangle, arrow, tag | – | 1 (catalogue) |
+| `stress-element` | `stress-element(c, w, h: auto, angle: 0deg, normal: (0, 0), shear: 0, n: 1, l: 0.7, offset: 0.3, labels: (:), gap: 0.1, scale: auto, style: "stroke", load-style: "stroke", weight: "normal", load-weight: "thick")` | rectangle, arrow, tag | – | 2 (catalogue, continuum) |
 
 ## dimensions
 
@@ -94,7 +94,7 @@ Usual convention (local aliases in a document, never in the library): accent-1 k
 | `mode-shape` | `mode-shape(o, l, f, vertical: false, rest: "dashed", mirror: false, nodes: (), node-r: 0.1, clamp: none, n: 160, style: "accent-3", weight: "thick")` | curve, guide, node, ground | – | 2 (catalogue, modes) |
 | `normal-axis` | `normal-axis(p, dir: "out", r: 0.1, label: none, anchor: "east", gap: 0.06, style: "stroke", weight: "normal")` | ellipse, node, trace, tag | triad | 1 (catalogue) |
 | `plot-frame` | `plot-frame(o, w, h, xs: (), ys: (), grid-x: (), grid-y: (), grid-dash: "dotted", size: 0.85em, gap-x: 0.22, gap-y: 0.1, marks: 0, minor-x: (), minor-y: (), style: "stroke", weight: "thin")` | rectangle, guide, tag, trace | – | 1 (catalogue) |
-| `triad` | `triad(o, angles: (0deg, 90deg), l: 1, labels: (), anchors: (), normal: none, gap: 0.08, style: "stroke", weight: "normal")` | axis, normal-axis | – | 1 (catalogue) |
+| `triad` | `triad(o, angles: (0deg, 90deg), l: 1, labels: (), anchors: (), normal: none, gap: 0.08, style: "stroke", weight: "normal")` | axis, normal-axis | – | 2 (catalogue, continuum) |
 
 ## plots
 
