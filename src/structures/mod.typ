@@ -4,3 +4,4 @@
 #import "curved-beam.typ": curved-beam
 #import "cylinder.typ": cylinder
 #import "tube-section.typ": tube-section
+#import "lattice.typ": lattice
