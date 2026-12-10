@@ -5,3 +5,4 @@
 #import "cylinder.typ": cylinder
 #import "tube-section.typ": tube-section
 #import "lattice.typ": lattice
+#import "fe-element.typ": fe-element

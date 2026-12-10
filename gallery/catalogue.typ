@@ -82,6 +82,8 @@
   ("tube-section, guide: dash-dotted", { guide((-0.2, 0), (2.6, 0), dash: "dash-dotted"); tube-section((0, 0), 2.4, 0.25, 0.5, angle: 135deg, bore-ends: (false, true)); tube-section((0, 0), 2.4, 0.12, 0.25) }),
   ("lattice: oblique, planes", { lattice((0, 0), a1: (0.8, 0), a2: (0.3, 0.7), i: (0, 3), j: (0, 2), planes: true, overhang: 0.3) }),
   ("lattice: square, skip", { lattice((0, 0), a1: (0.6, 0), a2: (0, 0.6), i: (0, 4), j: (0, 2), skip: ((2, 1),), fill: "tint", outline: "normal") }),
+  ("fe-element: T6, labels", { fe-element((0, 0), (1.2, 0), (0, 1.2), mid: true, labels: ([3], [1], [2], [6], [4], [5]), fill: "accent-5") }),
+  ("fe-element: Q4, no nodes", { fe-element((0, 0), (1.3, 0.1), (1.1, 1), (0.1, 0.9), node-style: none, labels: ([1], [2], [3], [4])) }),
 )
 
 #grid(

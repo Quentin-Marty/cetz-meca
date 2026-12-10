@@ -224,7 +224,7 @@ by a normalised comment (signature, anchors, used bricks, variants, French and E
 | primitives | `arc-arrow`, `arrow`, `callout`, `curve`, `bend`, `smooth`, `ground`, `guide`, `node`, `cross`, `ellipse`, `band`, `rectangle`, `hatch`, `spiral`, `tag`, `tick`, `trace`, `zigzag` |
 | elements | `linear-element`, `spring`, `damper`, `spring-damper`, `block-element`, `wheel`, `mass`, `point-mass` |
 | supports | `fixed-support`, `hinge`, `beam-cut`, `simple-support`, `roller-support`, `torsion-spring` |
-| structures | `beam`, `supported-beam`, `frame`, `curved-beam`, `cylinder`, `tube-section`, `lattice` |
+| structures | `beam`, `supported-beam`, `frame`, `curved-beam`, `cylinder`, `tube-section`, `lattice`, `fe-element` |
 | actions | `arc-label`, `moment`, `distributed-load`, `beam-load`, `radial-load`, `stress-element`, `labeled-arrow`, `force` |
 | dimensions | `angle-mark`, `dimension`, `displacement` |
 | graphs | `axis`, `axes`, `triad`, `normal-axis`, `discrete-mode`, `mode-shape`, `plot-frame` |
