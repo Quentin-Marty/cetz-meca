@@ -1,0 +1,24 @@
+[project]
+name = "cetz-meca-tools"
+version = "0.1.0"
+description = "Tools of the cetz-meca Typst package: non-regression corpus of figures (meca fixture-*)"
+requires-python = ">=3.11"
+dependencies = ["pillow>=10"]
+
+[project.scripts]
+meca = "meca:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["tools/meca.py", "tools/briques.py"]
+sources = ["tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: renders the whole corpus (~30 s)"]

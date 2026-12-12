@@ -26,13 +26,27 @@ overlap:
     {{py}} tools/overlap.py
 
 # Every check before handing a change over: lint, gallery (screen; bw compiled in build/), labels on lines,
-# then the gallery images that changed (review them: an unintended change is a regression)
+# fixtures (when tests/corpus is there), then the gallery images that changed (review them: an unintended change is a regression)
 check:
     just lint
     just gallery
     for f in gallery/*.typ; do typst compile --root . --input theme=bw "$f" "build/$(basename "${f%.typ}")-bw.pdf"; done
     {{py}} tools/overlap.py
+    uv run meca fixture-check
     @git status --short gallery/ | grep png || echo "gallery images unchanged"
+
+# Replay the non-regression corpus tests/corpus, an optional private clone, skipped when absent (selective without id,
+# --all for everything); differences in build/fixtures/index.html
+fixtures *args:
+    uv run meca fixture-check {{args}}
+
+# The last rendering of a fixture becomes its reference — only after looking at build/fixtures/index.html
+fixture-approve id:
+    uv run meca fixture-approve {{id}}
+
+# Add a fixture: resolved figure (labels expanded) + one image per step; --replace for an existing id
+fixture-add figure +images:
+    uv run meca fixture-add {{figure}} {{images}}
 
 # Regenerate docs/BRIQUES.md
 docs:

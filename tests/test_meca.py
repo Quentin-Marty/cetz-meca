@@ -1,0 +1,148 @@
+"""meca fixture-* : add / check / approve on two small fixtures of tests/fixtures/, selection rules, the run
+without corpus, and the whole private corpus when tests/corpus/ is there (slow)."""
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import meca  # noqa: E402
+
+CORPUS = meca.CORPUS
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+ONE, TWO = "spring-mass", "pushed-mass"  # 1 and 2 steps
+
+
+@pytest.fixture
+def env(tmp_path):
+    """Empty corpus (lib/ only), build dir, and the sources of ONE and TWO with their images rendered from this
+    working tree in tmp/in/."""
+    corpus, build, src = tmp_path / "corpus", tmp_path / "build", tmp_path / "in"
+    shutil.copytree(FIXTURES / "lib", corpus / "lib")
+    (corpus / "figures").mkdir(); (corpus / "ref").mkdir()
+    shutil.copytree(FIXTURES, src)
+    figs = [(fid, meca.steps((src / "figures" / f"{fid}.typ").read_text(encoding="utf-8"), fid)) for fid in (ONE, TWO)]
+    assert meca.render(src, build, figs, src) == {}
+    for fid in (ONE, TWO):
+        shutil.copy(src / "figures" / f"{fid}.typ", src)
+    return corpus, build, src
+
+
+def run(env, *args):
+    corpus, build, _ = env
+    return meca.main(["--corpus", str(corpus), "--build", str(build), *map(str, args)])
+
+
+def imgs(src, fid):
+    return sorted(p for p in src.glob(f"{fid}-*.png") if meca._owner(p.stem) == fid)
+
+
+def test_add_check_approve(env, capsys):
+    corpus, build, src = env
+    assert run(env, "fixture-add", src / f"{TWO}.typ", *imgs(src, TWO)) == 0
+    assert (corpus / "figures" / f"{TWO}.typ").is_file() and len(list(corpus.glob("ref/*.png"))) == 2
+    assert run(env, "fixture-check") == 0
+
+    ref = corpus / "ref" / f"{TWO}-2.png"   # a reference that no longer matches
+    im = Image.open(ref).convert("RGBA")
+    im.paste((0, 0, 255, 255), (0, 0, im.width // 2, im.height // 2))
+    im.save(ref)
+    capsys.readouterr()
+    assert run(env, "fixture-check") == 1
+    out = capsys.readouterr().out
+    assert f"{TWO}-2: ecart" in out and f"{TWO}-1" not in out
+    page = (build / "index.html").read_text(encoding="utf-8")
+    assert f"meca fixture-approve {TWO}" in page and "difference" in page
+    assert (build / "diff" / f"{TWO}-2.png").is_file()
+
+    assert run(env, "fixture-approve", TWO) == 0
+    assert run(env, "fixture-check", "--all") == 0
+
+
+def test_add_refusals(env):
+    corpus, build, src = env
+    f = src / f"{ONE}.typ"
+    assert run(env, "fixture-add", f, *imgs(src, TWO)) == 2                 # 1 step, 2 images
+    bad = src / "resolu.typ"
+    bad.write_text(f.read_text(encoding="utf-8") + "\n#let x = tex(`\\vect{u}`)\n", encoding="utf-8")
+    assert run(env, "fixture-add", bad, *imgs(src, ONE)) == 2               # tex( left
+    assert run(env, "fixture-add", f, imgs(src, TWO)[0]) == 2               # image of another figure
+    assert not list((corpus / "figures").glob("*.typ"))
+
+
+def test_add_existing_needs_replace(env):
+    """A figure changed on purpose upstream: source and references both replaced, old steps removed."""
+    corpus, build, src = env
+    assert run(env, "fixture-add", src / f"{TWO}.typ", *imgs(src, TWO)) == 0
+    new = src / "new" / f"{TWO}.typ"            # same id, now the drawing of ONE (1 step)
+    new.parent.mkdir()
+    new.write_text((src / f"{ONE}.typ").read_text(encoding="utf-8"), encoding="utf-8")
+    assert run(env, "fixture-add", new, *imgs(src, ONE)) == 2
+    assert (corpus / "figures" / f"{TWO}.typ").read_bytes() == (src / f"{TWO}.typ").read_bytes()
+    assert run(env, "fixture-add", new, *imgs(src, ONE), "--replace") == 0
+    assert (corpus / "figures" / f"{TWO}.typ").read_bytes() == new.read_bytes()
+    assert sorted(p.name for p in corpus.glob("ref/*.png")) == [f"{TWO}-1.png"]
+    assert (corpus / "ref" / f"{TWO}-1.png").read_bytes() == imgs(src, ONE)[0].read_bytes()
+    assert run(env, "fixture-check", "--all") == 0
+
+
+def test_approve_needs_rendering(env):
+    corpus, build, src = env
+    assert run(env, "fixture-add", src / f"{ONE}.typ", *imgs(src, ONE)) == 0
+    assert run(env, "fixture-approve", ONE) == 2          # never rendered by fixture-check
+    assert run(env, "fixture-approve", "inconnue") == 2
+
+
+def test_selection(env):
+    corpus, build, src = env
+    for fid in (ONE, TWO):
+        assert run(env, "fixture-add", src / f"{fid}.typ", *imgs(src, fid)) == 0
+    figs = meca.fixtures(corpus)
+    assert meca.select(corpus, build, figs, {})[0] == "all"           # first run
+    assert meca.check(corpus, build, [], False, 0.1)["results"] == []
+    state = meca.load_state(build)
+    assert meca.select(corpus, build, figs, state) == ("selective", [])
+    state["fixtures"][ONE] = "old"                                    # source or references changed
+    assert meca.select(corpus, build, figs, state) == ("selective", [(ONE, 1)])
+    state["globals"] = "old"                                          # version / typst / lib changed
+    assert meca.select(corpus, build, figs, state)[0] == "all"
+
+
+def test_affected_bricks():
+    b = lambda f, fam="elements", uses=(): {"file": f, "family": fam, "uses": list(uses)}  # noqa: E731
+    bricks = {"spring": b("e.typ"), "mass": b("m.typ"), "chain": b("a.typ", "assemblies", ["spring", "mass"]),
+              "big": b("x.typ", "assemblies", ["chain"]), "theme-x": b("t.typ", "themes")}
+    src = {"e.typ": "#let _coil(x) = x\n#let spring() = none", "m.typ": "", "a.typ": "", "x.typ": "", "t.typ": "",
+           "h.typ": "#let _shared() = none"}
+    assert meca.affected_bricks({"e.typ"}, bricks, src) == {"spring", "chain", "big"}
+    assert meca.affected_bricks({"h.typ"}, bricks, src) is None           # no brick: helpers
+    assert meca.affected_bricks({"t.typ"}, bricks, src) is None           # theme: used without `uses`
+    src["m.typ"] = "_coil(1)"
+    assert meca.affected_bricks({"e.typ"}, bricks, src) is None           # private helper used elsewhere
+    assert meca.calls("chain((0, 0))", {"chain"}) and not meca.calls("mass-chain(", {"chain"})
+
+
+def test_no_corpus(tmp_path, capsys):
+    """Without tests/corpus/ (a clone of the public repository), fixture-check skips, add and approve refuse."""
+    missing, build = tmp_path / "corpus", tmp_path / "build"
+    m = lambda *a: meca.main(["--corpus", str(missing), "--build", str(build), *map(str, a)])  # noqa: E731
+    assert m("fixture-check") == 0
+    assert "no corpus" in capsys.readouterr().out
+    assert m("fixture-approve", "--all") == 2
+    assert m("fixture-add", FIXTURES / "figures" / f"{ONE}.typ", tmp_path / "x.png") == 2
+    assert "no corpus" in capsys.readouterr().err
+    assert not missing.exists()
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(not (CORPUS / "figures").is_dir(),
+                    reason="tests/corpus/ absent: optional private corpus (docs/BRICK.md § 8)")
+def test_whole_corpus_at_head(tmp_path):
+    """Every fixture against the rendering of the working tree; differences are listed, not just failed."""
+    r = meca.check(CORPUS, tmp_path, [], True, 0.1)
+    assert r["steps"] == sum(n for _, n in meca.fixtures(CORPUS))
+    lines = [f"{x['id']} step {x['step']}: {x['status']}" + (f" {x['ecart']:.2f} %" if x["ecart"] is not None else "")
+             for x in r["results"]]
+    assert not lines, f"{len(lines)} difference(s) (report {r['report']}):\n" + "\n".join(lines)

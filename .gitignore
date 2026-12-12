@@ -3,6 +3,7 @@
 /build/
 .DS_Store
 __pycache__/
+.venv/
 *.pyc
 # rendered gallery images are committed (used by the README); scratch renders are not
 /gallery/*-tmp.png
@@ -10,3 +11,5 @@ __pycache__/
 /gallery/*-bw.png
 /gallery/*-print.png
 .claude/
+# optional private non-regression corpus, its own repository (docs/BRICK.md § 8)
+/tests/corpus/

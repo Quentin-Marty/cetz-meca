@@ -240,7 +240,9 @@ Two-point elements take `(a, b)` where `b` is a point or a horizontal length; ma
 ## Contributing
 
 Making a figure: [`docs/USAGE.md`](docs/USAGE.md). Adding a brick, a variant or an option:
-[`docs/BRICK.md`](docs/BRICK.md) (the single procedure). `just check` runs every check.
+[`docs/BRICK.md`](docs/BRICK.md) (the single procedure). `just check` runs every check, and `uv run pytest`
+tests the tools. The non-regression corpus of figures (`just fixtures`) is an optional private repository
+cloned into `tests/corpus/`; everything else works without it ([`docs/BRICK.md`](docs/BRICK.md) § 8).
 
 ## License
 

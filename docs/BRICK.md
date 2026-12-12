@@ -79,6 +79,39 @@ a brick calls primitives and never reads the theme itself.
 ## 7. Check
 
 Quick tests: a file in `build/` (ignored), `typst compile --root . build/t.typ`. Then `just check`:
-lint (comments ⇄ code, `ex` compile, gallery coverage), gallery, bw theme, labels on lines; look at the
-gallery images it lists as changed — an unintended change is a regression. In the course base, then
-`just figures-check`. Leave `typst.toml` and `CHANGELOG.md` alone: they change at a release.
+lint (comments ⇄ code, `ex` compile, gallery coverage), gallery, bw theme, labels on lines, fixtures
+(§ 8); look at the gallery images it lists as changed — an unintended change is a regression. Leave `typst.toml` and `CHANGELOG.md` alone: they change at a release.
+
+## 8. Non-regression corpus (`tests/corpus/`)
+
+Every figure accepted in a document using the library is frozen in a corpus: `figures/<id>.typ` (source
+with its labels already expanded: no `tex(` left), `ref/<id>-<step>.png` (one reference per step, 110 ppi,
+`theme=ecran`) and `lib/` (the one-line imports those sources need). The fixtures are rendered against this
+working tree.
+
+The corpus holds figures of private course material: it is a **separate private repository**
+(`cetz-meca-corpus`), optional, cloned into `tests/corpus/`, which this repository ignores:
+
+```sh
+git clone git@github.com:Quentin-Marty/cetz-meca-corpus.git tests/corpus   # with access to it
+```
+
+Without it, everything else works: `just check` and `uv run pytest` pass, `meca fixture-check` says the
+corpus is absent and skips, the whole-corpus test is skipped, and the tests of the tool run on the two
+small figures of `tests/fixtures/`. `fixture-add` and `fixture-approve` need the corpus.
+
+- `just fixtures` replays them: everything when the version in `typst.toml`, typst or `lib/` changed,
+  otherwise only the fixtures whose source or references changed and those calling a brick of a changed
+  file (directly or through `uses`); a changed file without a brick, a theme or a private helper used by
+  another file replays everything. `just fixtures --all` forces everything — always before a release.
+- A difference: open `build/fixtures/index.html` (reference | new | difference). Unintended → fix the
+  brick. Intended (the drawing of a brick was improved on purpose) → `just fixture-approve <id>` for each
+  fixture shown, after looking at it.
+- New accepted figure: `meca fixture-add <resolved figure> <image>…` (one image per step, in order;
+  the resolved file, never a source still holding `tex(`). The images must match the rendering of this
+  working tree.
+- **Figure changed on purpose in its document** (new labels, other layout): the copy of its source and its
+  references are both out of date. `meca fixture-add <resolved figure> <image>… --replace` replaces
+  both, and removes the references of steps that no longer exist. Never `fixture-approve` for this: it
+  would keep the old source.
+- `uv run pytest` tests the tool and, when the corpus is there, replays all of it (~30 s).

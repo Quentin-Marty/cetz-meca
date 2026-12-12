@@ -22,4 +22,6 @@ No commit or push unless the user asks.
 
 ## Commands
 `just briques [word]` · `just brique-new <family> <name> [base]` · `just check` (lint, gallery, bw, labels
-on lines) · `just lint` · `just gallery [theme]` · `just overlap` · `just docs` · `just install-local`
+on lines, fixtures) · `just lint` · `just gallery [theme]` · `just overlap` · `just docs` · `just install-local`
+· `just fixtures [id|--all]` · `just fixture-approve <id>` · `just fixture-add <figure> <images>` (optional private corpus
+cloned into `tests/corpus/`, skipped when absent: `docs/BRICK.md` § 8) · `uv run pytest`
