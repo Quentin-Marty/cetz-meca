@@ -39,7 +39,7 @@
   ("plot: piecewise profile, plot-area (balance of two areas)", plot(size: "half", legend: none, grid: none,
     x: (min: 0, max: 4, ticks: none, label: $x$), y: (min: 0, max: 3, ticks: ((2.5, $c_0$), (1, $c_m$)), label: $c$),
     data-series(((0, 2.5), (1, 2.5), (1, 0.1), (2.5, 1), (4, 1)), style: "stroke"),
-    annotate: p => { plot-area(p, ((0, 1), (1, 1), (1, 2.5), (0, 2.5)), style: "accent-3"); plot-area(p, ((1, 1), (1, 0.1), (2.5, 1)), style: "accent-5", label: [$A$], at: (1.5, 0.75)) },
+    annotate: p => { plot-area(p, ((0, 1), (1, 1), (1, 2.5), (0, 2.5)), style: "accent-3", fill: ("zone", "accent-3")); plot-area(p, ((1, 1), (1, 0.1), (2.5, 1)), style: "accent-5", fill: ("zone", "accent-5"), label: [$A$], at: (1.5, 0.75)) },
   )),
   ("stem-plot: Fourier coefficients of a square wave", stem-plot(size: "half",
     x: (min: 0, max: 10, label: $n$, unit: none), y: (min: 0, max: 1.4, label: $|c_n|$),

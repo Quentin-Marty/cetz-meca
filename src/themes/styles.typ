@@ -55,16 +55,18 @@
   (paint: r.c, thickness: ws.at(weight), dash: if dash == auto { r.dash } else { dash })
 }
 
-// Light fill of a style (highlighted area or element): fill: tint("accent-5").
+// Light fill of a style: fill: tint("accent-5"). zone: true = the area carries information (it stays visible in
+// black and white, where plain fills are white).
 // brick: tint | family: themes
-// sig: tint(style, theme: theme)
+// sig: tint(style, zone: false, theme: theme)
 // anchors: -
 // uses: ink
-// variants: light fill of a style (theme key t of the style, else flat-tint, else the colour lightened ; one grey per accent in black and white)
-// alias: aplat, remplissage, fill, background
+// variants: light fill of a style (theme key t of the style, else flat-tint, else the colour lightened ; white in black and white) ; zone=true → the pattern of the style if the theme has one (hatching, dots in black and white), else the same light fill
+// alias: aplat, remplissage, hachures, motif, zone, fill, background, pattern
 // ex: tag((0, 0), box(fill: tint("accent-5"), inset: 2pt)[zone])
-#let tint(style, theme: theme) = {
-  let own = _style(style, theme).at("t", default: none)
+#let tint(style, zone: false, theme: theme) = {
+  let s = _style(style, theme)
+  let own = if zone and "zone" in s { s.zone } else { s.at("t", default: none) }
   let flat = theme.at("flat-tint", default: none)
   if own != none { own } else if flat != none { flat } else { ink(style, theme: theme).lighten(72%) }
 }

@@ -44,7 +44,7 @@
 // sig: matrix-block(o, i, j, size: 2, cell: 1, base: 1, inset: 0.07, radius: 0.12, style: "stroke", weight: "medium", fill: none)
 // anchors: -
 // uses: rectangle
-// variants: frame of the size × size block of cells from row i, column j (counted from base) of the matrix-grid at o ; size = (rows, columns) for a rectangular block ; inset = margin inside the cells (vary it so that overlapping frames stay apart) ; fill = style of a light fill, weight: none = fill only (highlighted cell)
+// variants: frame of the size × size block of cells from row i, column j (counted from base) of the matrix-grid at o ; size = (rows, columns) for a rectangular block ; inset = margin inside the cells (vary it so that overlapping frames stay apart) ; fill = style of a light fill, or ("zone", style) when the cells differ only by their fill ; weight: none = fill only (highlighted cell)
 // alias: bloc élémentaire, bloc, contribution, case surlignée, cadre de bloc, assemblage, element block, block, highlighted cell
 // ex: matrix-block((0, 0), 1, 1, style: "accent-9")
 #let matrix-block(o, i, j, size: 2, cell: 1, base: 1, inset: 0.07, radius: 0.12, style: "stroke", weight: "medium", fill: none) = {

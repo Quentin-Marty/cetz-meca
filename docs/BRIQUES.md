@@ -22,7 +22,7 @@ Usual convention (local aliases in a document, never in the library): accent-1 k
 | `rectangle` | `rectangle(p, q, angle: 0deg, style: "stroke", weight: "normal", fill: none, radius: 0, dash: auto)` | band | stress-element, footbridge, flow-box, mass, plot-frame, matrix-block, plot-band, span-series, frame | 1 (catalogue) |
 | `smooth` | `smooth(..pts, close: false, fill: none, style: "stroke", weight: "medium", dash: auto)` | – | – | 1 (catalogue) |
 | `spiral` | `spiral(c, r0: 0.08, r1: 0.58, turns: 2, start: -90deg, n: 120, style: "stroke", weight: "medium")` | trace | torsion-spring | 1 (catalogue) |
-| `tag` | `tag(p, body, style: none, anchor: "center", offset: (0, 0), size: none, angle: 0deg, padding: 0)` | – | arc-label, beam-load, labeled-arrow, stress-element, footbridge, flow-box, flow-arrow, linear-element, mass, point-mass, discrete-mode, normal-axis, plot-frame, matrix-grid, unbalanced-disc, plot-label, plot-band, plot-area, plot-vline, plot-hline, plot, callout, node, tick, supported-beam, curved-beam, tube-section, torsion-spring | 4 (cantilever, catalogue, continuum…) |
+| `tag` | `tag(p, body, style: none, anchor: "center", offset: (0, 0), size: none, angle: 0deg, padding: 0, on: none)` | – | arc-label, beam-load, labeled-arrow, stress-element, footbridge, flow-box, flow-arrow, linear-element, mass, point-mass, discrete-mode, normal-axis, plot-frame, matrix-grid, unbalanced-disc, plot-label, plot-band, plot-area, plot-vline, plot-hline, plot, callout, node, tick, supported-beam, curved-beam, tube-section, torsion-spring | 4 (cantilever, catalogue, continuum…) |
 | `tick` | `tick(p, dir: "x", l: 0.07, label: none, gap: 0.15, size: none, style: "stroke", weight: "thin")` | trace, tag | – | 1 (catalogue) |
 | `trace` | `trace(..pts, style: "stroke", weight: "normal", dash: auto, close: false, fill: none)` | – | distributed-load, footbridge, inverted-pendulum, mass-chain, block-element, linear-element, damper, discrete-mode, normal-axis, plot-frame, housing, pedestal, plot-area, plot, stem-series, curve, guide, hatch, cross, spiral, tick, zigzag, beam, curved-beam, cylinder, fe-element, frame, lattice, tube-section, simple-support, torsion-spring | 1 (catalogue) |
 | `zigzag` | `zigzag(a, b, n: 5, h: 0.22, margin: 0.18, style: "stroke", weight: "normal")` | trace | spring, beam-cut | 1 (catalogue) |
@@ -110,7 +110,7 @@ Usual convention (local aliases in a document, never in the library): accent-1 k
 | `num` | `num(v, digits: 4)` | – | – | 1 (plots) |
 | `param-series` | `param-series(f, t0, t1, n: 200, style: auto, weight: auto, dash: auto, label: none, from: 1)` | – | – | 1 (plots) |
 | `plot` | `plot(..series, x: (min: 0, max: 1), y: (:), size: "full", origin: (0, 0), frame: auto, equal: false, grid: auto, legend: auto, title: none, weight: "medium", step: none, from: 1, name: none, annotate: none, share: false)` | trace, tag, reveal | time-plot, freq-plot, stem-plot, plot-stack | 1 (plots) |
-| `plot-area` | `plot-area(p, pts, style: "accent-5", weight: none, label: none, at: auto, anchor: "center")` | trace, tag, plot-pt | – | 1 (plots) |
+| `plot-area` | `plot-area(p, pts, style: "accent-5", weight: none, fill: auto, label: none, at: auto, anchor: "center")` | trace, tag, plot-pt | – | 1 (plots) |
 | `plot-band` | `plot-band(p, x1, x2, label: none, style: "accent-5", weight: "normal", dash: auto, fill: none)` | rectangle, tag, plot-x | – | 1 (plots) |
 | `plot-dim` | `plot-dim(p, x1, x2, y, label, scale: 0.6, ..dimension options)` | dimension, plot-pt | – | 1 (plots) |
 | `plot-hline` | `plot-hline(p, y, label: none, x0: none, x1: none, side: "east", style: "guide", weight: "thin", dash: "dashed")` | guide, tag, plot-x, plot-y | – | 1 (plots) |
@@ -173,4 +173,4 @@ Usual convention (local aliases in a document, never in the library): accent-1 k
 | `series` | `series(k)` | – | – | 2 (catalogue, modes) |
 | `set-theme` | `set-theme(t)` | – | – | 1 (custom-theme) |
 | `shown` | `shown(step, from)` | – | reveal | 0 |
-| `tint` | `tint(style, theme: theme)` | ink | – | 0 |
+| `tint` | `tint(style, zone: false, theme: theme)` | ink | – | 0 |

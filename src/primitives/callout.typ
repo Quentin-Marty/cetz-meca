@@ -10,7 +10,7 @@
 // sig: callout(p, q, body, r: 0.11, fill: true, outline: none, gap: 0.04, anchor: auto, style: "accent-4")
 // anchors: -
 // uses: node, guide, tag
-// variants: marker of radius r at p (fill / outline as node: true, false, "tint", a style), solid leader line from the edge of the marker (+ gap) to q, label at q ; anchor auto = side of the label facing p
+// variants: marker of radius r at p (fill / outline as node: true, false, "tint", a style, ("zone", style)), solid leader line from the edge of the marker (+ gap) to q, label at q ; anchor auto = side of the label facing p
 // alias: repère, renvoi, flèche de rappel, ligne de rappel, nœud de vibration, annotation d'un point, callout, leader line, marker label
 // ex: callout((0, 0), (0.6, 0.7), [node])
 #let callout(p, q, body, r: 0.11, fill: true, outline: none, gap: 0.04, anchor: auto, style: "accent-4") = {

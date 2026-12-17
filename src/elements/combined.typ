@@ -23,7 +23,7 @@
 // sig: block-element(a, b|l, len: 1.7, h: 0.2, block-style: auto, fill: none, label: none, side: 1, gap: 0.08, style: "stroke", weight: "normal", id: none)
 // anchors: start, end, center
 // uses: linear-element, trace
-// variants: any direction ; rectangular block of length len and half-thickness h centred on the element (shortened to keep a lead of 0.15 at each end ; style block-style, auto = style ; fill = style of its light fill)
+// variants: any direction ; rectangular block of length len and half-thickness h centred on the element (shortened to keep a lead of 0.15 at each end ; style block-style, auto = style ; fill = style of its light fill or ("zone", style))
 // alias: élément de structure, élément à raideurs, barre à raideurs k_L k_T, élément fini barre, bloc élastique, structural element, stiffness element, bar element
 // ex: block-element((0, 0), 3, label: $k_L, k_T$, side: -1, block-style: "accent-5", fill: "accent-5")
 #let block-element(a, b, len: 1.7, h: 0.2, block-style: auto, fill: none, ..args) = linear-element(a, b, h: h, ..args, (at, L, h, s, w) => {

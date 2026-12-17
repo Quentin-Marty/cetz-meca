@@ -7,7 +7,7 @@
 // sig: trace(..pts, style: "stroke", weight: "normal", dash: auto, close: false, fill: none)
 // anchors: -
 // uses: -
-// variants: fill=none|style|("solid", style)|"paper" ; weight=none → no outline ; theme style field `deco` (zigzag, wave, coil) decorates it
+// variants: fill=none|style|("zone", style)|("solid", style)|"paper" ; weight=none → no outline ; theme style field `deco` (zigzag, wave, coil) decorates it
 // alias: polyline, polyligne, ligne brisée, tracé, segment, line
 // ex: trace((0, 0), (1, 1), (2, 0), style: "accent-3", weight: "thick")
 #let trace(..pts, style: "stroke", weight: "normal", dash: auto, close: false, fill: none) = cetz.draw.get-ctx(ctx => {

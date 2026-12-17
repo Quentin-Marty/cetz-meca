@@ -36,7 +36,7 @@
 // sig: smooth(..pts, close: false, fill: none, style: "stroke", weight: "medium", dash: auto)
 // anchors: -
 // uses: -
-// variants: smooth curve through every point (Hobby spline) ; close=true → closed outline of a domain, fill=none|style
+// variants: smooth curve through every point (Hobby spline) ; close=true → closed outline of a domain, fill=none|style|("zone", style)
 // alias: spline, courbe lisse, interpolation, domaine quelconque, solide, milieu continu, patate, hobby, smooth curve, blob, body outline
 // ex: smooth((0, 0), (0.3, 1), (0.6, 2))
 #let smooth(..pts, close: false, fill: none, style: "stroke", weight: "medium", dash: auto) = cetz.draw.get-ctx(ctx => {

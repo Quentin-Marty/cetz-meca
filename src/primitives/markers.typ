@@ -9,7 +9,7 @@
 // sig: node(c, r: 0.1, style: "accent-4", fill: true, outline: none, dash: auto, label: none, anchor: "south", gap: 0.05, label-style: none)
 // anchors: -
 // uses: tag
-// variants: fill=true (solid, own style)|false|none|"tint" (light, own style)|another style (its tint)|("solid", style) ; outline=none|weight (contour in the same style) ; label beside the point: anchor = anchor of the label ("south" = above, "west" = right, "north-east" = below left…), at r + gap from the centre, no offset by hand
+// variants: fill=true (solid, own style)|false|none|"tint" (light, own style)|another style (its tint)|("zone", style)|("solid", style) ; outline=none|weight (contour in the same style) ; label beside the point: anchor = anchor of the label ("south" = above, "west" = right, "north-east" = below left…), at r + gap from the centre, no offset by hand
 // alias: point, nœud, noeud, disque, rond, marqueur, point nommé, point étiqueté, dot, marker, circle, labelled point
 // ex: node((1, 0), r: 0.1, label: $x_1$)
 #let node(c, r: 0.1, style: "accent-4", fill: true, outline: none, dash: auto, label: none, anchor: "south", gap: 0.05, label-style: none) = {

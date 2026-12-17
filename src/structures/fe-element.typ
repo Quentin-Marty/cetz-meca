@@ -8,7 +8,7 @@
 // sig: fe-element(..pts, mid: false, labels: (), r: 0.07, gap: 0.06, node-style: "accent-4", label-style: none, style: "stroke", weight: "normal", fill: none)
 // anchors: -
 // uses: trace, node
-// variants: polygon through the corner nodes pts (triangle, quadrangle, any element, reference or real) ; mid=true → one node at the middle of each side (side k between corners k and k+1: T6, Q8) ; labels = node numbers in the same order (corners, then middles ; none = no label), each beyond its node, away from the centre of the element ; node-style none → outline only (neighbouring elements of a mesh) ; fill = style of the tint
+// variants: polygon through the corner nodes pts (triangle, quadrangle, any element, reference or real) ; mid=true → one node at the middle of each side (side k between corners k and k+1: T6, Q8) ; labels = node numbers in the same order (corners, then middles ; none = no label), each beyond its node, away from the centre of the element ; node-style none → outline only (neighbouring elements of a mesh) ; fill = style of the tint, ("zone", style) for an element singled out in a mesh
 // alias: élément fini, élément de référence, élément réel, triangle T3, triangle T6, quadrangle Q4, quadrangle Q8, nœuds de l'élément, numérotation des nœuds, maille, finite element, reference element, element nodes, mesh cell
 // ex: fe-element((0, 0), (1.2, 0), (0, 1.2), mid: true, labels: ([3], [1], [2], [6], [4], [5]), fill: "accent-5")
 #let fe-element(..pts, mid: false, labels: (), r: 0.07, gap: 0.06, node-style: "accent-4", label-style: none, style: "stroke", weight: "normal", fill: none) = {

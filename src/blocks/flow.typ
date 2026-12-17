@@ -10,13 +10,14 @@
 // sig: flow-box(c, w, h, body, style: "stroke", weight: "medium", radius: 0.1, fill: auto)
 // anchors: -
 // uses: rectangle, tag
-// variants: c = centre ; fill=auto (tint of the style) | none ; body centred
+// variants: c = centre ; fill=auto (tint of the style) | none | style | ("zone", style) ; body centred
 // alias: boîte, bloc, étape, case de schéma-bloc, organigramme, block, box, step, flowchart
 // ex: flow-box((0, 0), 2.4, 0.9, [signal $s(t)$], style: "accent-1")
 #let flow-box(c, w, h, body, style: "stroke", weight: "medium", radius: 0.1, fill: auto) = {
   let (x, y) = _xy(c, "flow-box")
-  rectangle((x - w / 2, y - h / 2), (x + w / 2, y + h / 2), radius: radius, style: style, weight: weight, fill: if fill == auto { style } else { fill })
-  tag(c, align(center, body))
+  let fill = if fill == auto { style } else { fill }
+  rectangle((x - w / 2, y - h / 2), (x + w / 2, y + h / 2), radius: radius, style: style, weight: weight, fill: fill)
+  tag(c, align(center, body), on: fill)
 }
 
 // brick: flow-arrow | family: blocks

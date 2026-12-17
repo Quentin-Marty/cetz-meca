@@ -12,9 +12,15 @@ First version, extracted from a set of mechanical-engineering course notes.
 - Options: `ellipse(start:, stop:, angle:)`, `rectangle(angle:)`, `bend(head:)`, `smooth(close:, fill:)`,
   `supported-beam(labels:)`, `distributed-load(envelope:)`, `fn-series(breaks:)`; short dimensions
   switch to outside arrows; `ground` spreads its hatches along the whole polyline.
-- Clear error messages for wrong inputs; the `bw` theme gives each accent its own fill grey.
+- Clear error messages for wrong inputs.
 - Neutral styles (`stroke`, `guide`, `dimension`, `accent-1` … `accent-11`) and weights; built-in
   themes `screen`, `print`, `bw` selected with `--input theme=…`; custom themes with `set-theme`.
+- Fills: `fill: style` is decorative (white in `bw`, no grey to halftone), `fill: ("zone", style)` marks an area that
+  carries information (same tint on `screen` and `print`, hatching or dots in `bw`; `tint(style, zone: true)` outside
+  a canvas, theme key `zone`); an unknown kind of fill is an error. `plot-area(fill:)`; `tag(on:)` clears the
+  pattern behind a label.
+- `bw`: no label lighter than `luma(110)` (accents 5 and 9 darker, accent 10 black; theme key `text` for the labels
+  in `guide`, whose lines stay light).
 - Optional line decoration per style (`deco: "zigzag" | "wave" | "coil"`).
 - Step helpers for progressive figures: `reveal`, `shown`, `only`.
 - Family `plots`: graphs in data coordinates (`plot`, `time-plot`, `freq-plot`, `transfer-plot`,

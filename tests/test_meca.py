@@ -1,6 +1,8 @@
 """meca fixture-* : add / check / approve on two small fixtures of tests/fixtures/, selection rules, the run
-without corpus, and the whole private corpus when tests/corpus/ is there (slow)."""
+without corpus, and the whole private corpus when tests/corpus/ is there (slow) ; fills of the library in the
+three themes."""
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -122,6 +124,34 @@ def test_affected_bricks():
     src["m.typ"] = "_coil(1)"
     assert meca.affected_bricks({"e.typ"}, bricks, src) is None           # private helper used elsewhere
     assert meca.calls("chain((0, 0))", {"chain"}) and not meca.calls("mass-chain(", {"chain"})
+
+
+def fill(tmp_path, theme, value):
+    """Colours {(r, g, b)} of a rectangle without outline filled with `value`, or the error of typst."""
+    src = f'''#import "/lib.typ": *
+#import "@preview/cetz:0.5.2"
+#set page(width: auto, height: auto, margin: 0pt, fill: red)
+#cetz.canvas(rectangle((0, 0), (2, 2), weight: none, fill: {value}))'''
+    out = tmp_path / "fill.png"
+    r = subprocess.run(["typst", "compile", "--root", str(meca.ROOT), "--input", f"theme={theme}", "-", str(out)],
+                       input=src, capture_output=True, text=True, cwd=meca.ROOT)
+    if r.returncode:
+        return r.stderr
+    im = Image.open(out).convert("RGB")
+    return {c for _, c in im.crop((2, 2, im.width - 2, im.height - 2)).getcolors(1 << 24)}
+
+
+def test_fills(tmp_path):
+    """A zone is the plain tint on screen and in print, a pattern on opaque white in bw, where plain fills are white."""
+    for theme in ("screen", "print"):
+        assert fill(tmp_path, theme, '("zone", "accent-5")') == fill(tmp_path, theme, '"accent-5"')
+    white = (255, 255, 255)
+    for style in ("stroke", "guide", "dimension", *(f"accent-{k}" for k in range(1, 12))):
+        assert fill(tmp_path, "bw", f'"{style}"') == {white}
+        zone = fill(tmp_path, "bw", f'("zone", "{style}")')
+        assert white in zone and len(zone) > 1 and all(r == g == b for r, g, b in zone), style
+    for bad in ('("hatched", "accent-5")', '("zone",)'):
+        assert "is not a style" in fill(tmp_path, "bw", bad)
 
 
 def test_no_corpus(tmp_path, capsys):

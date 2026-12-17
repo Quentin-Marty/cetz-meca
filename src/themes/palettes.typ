@@ -7,9 +7,10 @@
 // (French aliases: ecran, impression, nb). Custom theme: `set-theme(my-theme)` at the start of a
 // CeTZ canvas — it is stored in the canvas context, which every primitive reads when it draws.
 //
-// A theme = a dictionary with one entry (c: colour, dash: pattern[, deco: "zigzag"|"wave"|"coil"][, t: fill colour])
+// A theme = a dictionary with one entry (c: colour, dash: pattern[, deco: "zigzag"|"wave"|"coil"][, t: fill colour]
+// [, zone: fill of ("zone", style), default = the plain fill][, text: colour of the labels, default = c])
 // per style below; optional keys: `weights` (thicknesses), `paper` (background colour),
-// `flat-tint` (fill colour of every style without its own `t`, e.g. for black and white), `text-paint` (one colour for every
+// `flat-tint` (fill colour of every style without its own `t`, e.g. white on paper), `text-paint` (one colour for every
 // label, used by tools/overlap.py).
 //   stroke     ordinary lines, axes, outlines
 //   guide      construction lines, grids, reminders
@@ -39,28 +40,41 @@
   cycle: (("accent-1", none), ("accent-3", none), ("accent-5", none), ("accent-9", none), ("accent-4", none)),
 )
 
+// Patterns of the zones in black and white: black on opaque white, never a grey nor a gradient (a laser printer
+// halftones both). 9pt / 8pt tiles: still open when a figure is printed at 40 %.
+#let _pattern(size, ..marks) = tiling(size: (size, size), {
+  place(rect(width: 100%, height: 100%, fill: white, stroke: none))
+  for m in marks.pos() { place(m) }
+})
+// One diagonal and its copy one tile away, both longer than the tile and crossing its edges at mid-length: the
+// lines join from tile to tile.
+#let _hatching(y0, y1, s: 9pt) = _pattern(s, ..(-s / 2, s / 2).map(d => line(start: (d - s, y0 * s), end: (d + 2 * s, y1 * s), stroke: 0.4pt)))
+#let _rising = _hatching(2, -1)   // like /
+#let _falling = _hatching(-1, 2)  // like \
+#let _dots = _pattern(8pt, ..(1.3pt, 5.3pt).map(d => move(dx: d, dy: d, circle(radius: 0.7pt, fill: black, stroke: none))))
+
 #let themes = (
   screen: _screen,
   // Colour print: same styles, darker shades (readable on paper).
   print: _screen.pairs().map(((k, v)) => (k, if k == "cycle" { v } else { (c: v.c.darken(25%), dash: v.dash) })).to-dict(),
-  // Strict black and white: grey levels + dash patterns to tell styles apart ; one fill grey per accent
-  // (two filled regions of different styles stay distinct).
+  // Strict black and white: grey levels + dash patterns to tell styles apart ; fills are white (they still hide
+  // what is behind), zones have a pattern. Nothing that colours a label is lighter than luma(110).
   bw: (
-    flat-tint: luma(225),
-    stroke: (c: black, dash: none),
-    guide: (c: luma(170), dash: none),
-    dimension: (c: luma(80), dash: none),
-    accent-1: (c: luma(90), dash: none, t: luma(210)),
-    accent-2: (c: luma(60), dash: "dashed", t: luma(238)),
-    accent-3: (c: black, dash: none, t: luma(246)),
-    accent-4: (c: black, dash: none, t: luma(200)),
-    accent-5: (c: luma(120), dash: none, t: luma(188)),
-    accent-6: (c: luma(60), dash: none, t: luma(216)),
-    accent-7: (c: luma(60), dash: "dotted", t: luma(232)),
-    accent-8: (c: luma(60), dash: none, t: luma(196)),
-    accent-9: (c: luma(200), dash: none, t: luma(242)),
-    accent-10: (c: luma(160), dash: none, t: luma(220)),
-    accent-11: (c: luma(80), dash: none, t: luma(205)),
+    flat-tint: white,
+    stroke: (c: black, dash: none, zone: _rising),
+    guide: (c: luma(170), dash: none, zone: _falling, text: luma(110)),  // light grids, readable labels
+    dimension: (c: luma(80), dash: none, zone: _falling),
+    accent-1: (c: luma(90), dash: none, zone: _rising),
+    accent-2: (c: luma(60), dash: "dashed", zone: _falling),
+    accent-3: (c: black, dash: none, zone: _falling),
+    accent-4: (c: black, dash: none, zone: _dots),
+    accent-5: (c: luma(110), dash: none, zone: _dots),
+    accent-6: (c: luma(60), dash: none, zone: _rising),
+    accent-7: (c: luma(60), dash: "dotted", zone: _falling),
+    accent-8: (c: luma(60), dash: none, zone: _dots),
+    accent-9: (c: luma(110), dash: none, zone: _falling),
+    accent-10: (c: black, dash: none, zone: _rising),
+    accent-11: (c: luma(80), dash: none, zone: _falling),
     cycle: (("accent-3", none), ("accent-3", "dashed"), ("accent-6", "dotted"), ("accent-1", "dash-dotted"), ("accent-5", "densely-dashed")),
   ),
 )

@@ -19,7 +19,7 @@
 // sig: mass(a, l: 1, h: 1, label: none, wheels: 0, r: 0.15, fill: none, style: "stroke", weight: "medium", dash: auto, id: none)
 // anchors: left, right, top, bottom, center, bottom-left, top-right
 // uses: rectangle, wheel, tag
-// variants: wheels=0 (block) | 2 (cart, wagon, car) ; a = bottom-left corner (point or CeTZ anchor) ; fill=none|style
+// variants: wheels=0 (block) | 2 (cart, wagon, car) ; a = bottom-left corner (point or CeTZ anchor) ; fill=none|style|("zone", style)
 // alias: masse, bloc, solide, chariot, wagonnet, wagon, voiture, véhicule, plancher rigide, m, mass, block, cart, car, body
 // ex: mass((3, 0), l: 1, h: 2, label: $m$, wheels: 2)
 #let mass(a, l: 1, h: 1, label: none, wheels: 0, r: 0.15, fill: none, style: "stroke", weight: "medium", dash: auto, id: none) = _resolve((a,), ((a,)) => {
@@ -30,7 +30,7 @@
     let r = calc.min(r, 0.25 * l)  // two wheels never overlap on a small mass
     for k in range(wheels) { wheel((x + i + k * (l - 2 * i) / calc.max(wheels - 1, 1), y - r), r: r) }
   }
-  if label != none { tag((x + l / 2, y + h / 2), label) }
+  if label != none { tag((x + l / 2, y + h / 2), label, on: fill) }
   _group(id, (left: (x, y + h / 2), right: (x + l, y + h / 2), top: (x + l / 2, y + h), bottom: (x + l / 2, y),
     center: (x + l / 2, y + h / 2), bottom-left: a, top-right: (x + l, y + h)), ())
 })

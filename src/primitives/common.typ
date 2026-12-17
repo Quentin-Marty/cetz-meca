@@ -64,8 +64,15 @@
   }
 }
 
-// Fill of a style: none, a style name (light tint), or ("solid", style).
-#let _fill(f, th) = if f == none { none } else if type(f) == array { ink(f.at(1), theme: th) } else if f == "paper" { paper-of(th) } else { tint(f, theme: th) }
+// Fill of a style: none, "paper", a style name (light tint, decorative), ("solid", style), or ("zone", style) (the
+// area carries information: the tint, or the pattern of the style in black and white).
+#let _fill(f, th) = if f == none { none } else if type(f) == array {
+  if f.len() != 2 or f.first() not in ("solid", "zone") {
+    panic("cetz-meca: fill = " + repr(f) + " is not a style, (\"solid\", style) or (\"zone\", style).")
+  }
+  let (kind, style) = f
+  if kind == "solid" { ink(style, theme: th) } else { tint(style, zone: true, theme: th) }
+} else if f == "paper" { paper-of(th) } else { tint(f, theme: th) }
 
 // Mark of an arrow head kind.
 #let _heads = (

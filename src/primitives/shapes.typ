@@ -18,7 +18,7 @@
 // sig: ellipse(c, rx, ry, start: 0deg, stop: 360deg, angle: 0deg, style: "stroke", weight: "normal", fill: none, dash: auto)
 // anchors: -
 // uses: -
-// variants: rx = ry → circle ; fill=none|style ; dash="dashed" → hidden or virtual outline (cut section) ; start/stop → arc of ellipse (half of a face seen obliquely) ; angle = direction of the rx axis (section of an inclined part)
+// variants: rx = ry → circle ; fill as band ; dash="dashed" → hidden or virtual outline (cut section) ; start/stop → arc of ellipse (half of a face seen obliquely) ; angle = direction of the rx axis (section of an inclined part)
 // alias: cercle, ovale, ensemble, domaine, arc d'ellipse, section vue en biais, region, set, elliptic arc, oblique section
 // ex: ellipse((0, 0), 2, 1, style: "accent-1", weight: "medium"); ellipse((5, 0), 1, 0.3, start: 0deg, stop: 180deg, dash: "dashed")
 #let ellipse(c, rx, ry, start: 0deg, stop: 360deg, angle: 0deg, style: "stroke", weight: "normal", fill: none, dash: auto) = cetz.draw.get-ctx(ctx => {
@@ -34,7 +34,7 @@
 // sig: band(a, b, e, style: "stroke", weight: "normal", fill: none, radius: 0, dash: auto)
 // anchors: -
 // uses: -
-// variants: any direction a→b (half-thickness e) ; fill=none|style|("solid", style)|"paper" ; radius>0 (axis-aligned)
+// variants: any direction a→b (half-thickness e) ; fill=none|style|("zone", style)|("solid", style)|"paper" ; radius>0 (axis-aligned)
 // alias: bande, rectangle épais, plaque, barre, strip, slab
 // ex: band((0, 0), (5, 0), 0.18, fill: "guide")
 #let band(a, b, e, style: "stroke", weight: "normal", fill: none, radius: 0, dash: auto) = cetz.draw.get-ctx(ctx => {

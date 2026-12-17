@@ -13,6 +13,7 @@
   ("ellipse", { ellipse((1.2, 0), 1.2, 0.5, style: "accent-1", weight: "medium"); ellipse((1.2, 0), 0.4, 0.4, fill: "accent-3"); ellipse((3, 0), 0.3, 0.5, dash: "dashed") }),
   ("ellipse: arc, angle ; rectangle: angle", { ellipse((0.6, 0), 0.6, 0.2, start: 180deg, stop: 360deg); ellipse((0.6, 0), 0.6, 0.2, start: 0deg, stop: 180deg, dash: "dashed"); ellipse((1.8, 0), 0.5, 0.15, angle: 60deg); rectangle((2.6, -0.4), (3.4, 0.4), angle: 30deg) }),
   ("band, rectangle", { band((0, 0), (2.4, 0.8), 0.15, fill: "guide"); rectangle((0, -0.6), (1, -0.1), fill: "accent-1", radius: 0.1) }),
+  ("fill: zone (three neighbouring areas)", { for (i, s) in ("accent-1", "accent-3", "accent-5").enumerate() { rectangle((1.2 * i, 0), (1.2 * i + 1.2, 1.2), fill: ("zone", s)); tag((1.2 * i + 0.6, 0.6), $A_#(i + 1)$, on: ("zone", s)) } }),
   ("ground (polyline)", { ground((0, 1), (0, 0), (2.4, 0)) }),
   ("zigzag, spiral", { zigzag((0, 0), (1.4, 0)); spiral((2, 0), r1: 0.4) }),
   ("arc-arrow", { arc-arrow((0.6, 0), 0.5, 0deg, 120deg); arc-arrow((1.8, 0), (0.25, 0.5), -140deg, 140deg, style: "accent-3") }),

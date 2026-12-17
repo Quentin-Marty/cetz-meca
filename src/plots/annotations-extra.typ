@@ -30,7 +30,7 @@
 // sig: plot-band(p, x1, x2, label: none, style: "accent-5", weight: "normal", dash: auto, fill: none)
 // anchors: -
 // uses: rectangle, tag, plot-x
-// variants: vertical zone x1 → x2 over the whole frame height, behind the curves, label above ; fill = style for a tint
+// variants: vertical zone x1 → x2 over the whole frame height, behind the curves, label above ; fill = style for a tint, ("zone", style) when the zone must stay visible in black and white
 // alias: zone, plage, bande de fréquences, domaine d'intérêt, intervalle, band, zone, range of interest
 // ex: plot(annotate: p => plot-band(p, 0.3, 0.6, label: [zone]))
 #let plot-band(p, x1, x2, label: none, style: "accent-5", weight: "normal", dash: auto, fill: none) = {
@@ -40,13 +40,13 @@
 }
 
 // brick: plot-area | family: plots
-// sig: plot-area(p, pts, style: "accent-5", weight: none, label: none, at: auto, anchor: "center")
+// sig: plot-area(p, pts, style: "accent-5", weight: none, fill: auto, label: none, at: auto, anchor: "center")
 // anchors: -
 // uses: trace, tag, plot-pt
-// variants: closed polygon ((x, y), …) in data coordinates, tinted behind the curves (area under a curve, quantity of matter, balance of two areas) ; weight = outline (none: tint only) ; clipped to the frame ; label at `at` (data point, auto = mean of the visible vertices)
+// variants: closed polygon ((x, y), …) in data coordinates, tinted behind the curves (area under a curve, quantity of matter, balance of two areas) ; weight = outline (none: tint only) ; fill=auto (tint of the style) | ("zone", style) when the area itself is the message (still visible in black and white) ; clipped to the frame ; label at `at` (data point, auto = mean of the visible vertices)
 // alias: aire, surface, zone colorée, région, remplissage, aire sous la courbe, bilan de matière, area, region, shaded area, fill between
 // ex: plot(annotate: p => plot-area(p, ((0.2, 0), (0.5, 0.8), (0.8, 0)), label: [$A$]))
-#let plot-area(p, pts, style: "accent-5", weight: none, label: none, at: auto, anchor: "center") = {
+#let plot-area(p, pts, style: "accent-5", weight: none, fill: auto, label: none, at: auto, anchor: "center") = {
   if type(pts) != array or pts.len() < 3 { panic("cetz-meca plot-area: pts = at least 3 points (x, y), got " + repr(pts) + ".") }
   let cs = pts.map(q => {
     let (x, y) = _xy(q, "plot-area")
@@ -55,9 +55,10 @@
     c
   })
   let poly = _clip-poly(cs, _box(p))
-  if poly.len() >= 3 { cetz.draw.on-layer(-1, trace(..poly, style: style, weight: weight, close: true, fill: style)) }
+  let fill = if fill == auto { style } else { fill }
+  if poly.len() >= 3 { cetz.draw.on-layer(-1, trace(..poly, style: style, weight: weight, close: true, fill: fill)) }
   if label != none and (at != auto or poly.len() >= 3) {
     let c = if at == auto { _mul(poly.fold((0, 0), _add), 1 / poly.len()) } else { plot-pt(p, .._xy(at, "plot-area (at)")) }
-    tag(c, label, style: style, anchor: anchor)
+    tag(c, label, style: style, anchor: anchor, on: fill)
   }
 }

@@ -12,7 +12,7 @@
 // sig: plot-point(p, x, y, label: none, anchor: "south-west", drop: none, r: 0.09, style: "accent-4", fill: true)
 // anchors: -
 // uses: node, guide, plot-pt
-// variants: marked point (x, y) and its label (anchor = side of the label) ; drop "x" | "y" | "both" = dotted lines down to the axes ; fill false = open circle, or as node (true, "tint", a style)
+// variants: marked point (x, y) and its label (anchor = side of the label) ; drop "x" | "y" | "both" = dotted lines down to the axes ; fill false = open circle, or as node (true, "tint", a style, ("zone", style))
 // alias: point remarquable, marqueur, point de fonctionnement, maximum, valeur lue, marked point, marker, readout
 // ex: plot(annotate: p => plot-point(p, 0.5, 0.5, label: [A], drop: "both"))
 #let plot-point(p, x, y, label: none, anchor: "south-west", drop: none, r: 0.09, style: "accent-4", fill: true) = {
