@@ -16,7 +16,7 @@
 #let _theme(ctx) = ctx.at("cetz-meca-theme", default: theme)
 
 // Entry of a style in a theme; a clear error for an unknown style (never a silent fallback).
-#let _not-styles = ("cycle", "weights", "paper", "flat-tint", "text-paint")
+#let _not-styles = ("cycle", "weights", "paper", "flat-tint", "text-paint", "series")
 #let _style(style, theme) = {
   if type(style) != str or style in _not-styles or style not in theme {
     let names = theme.keys().filter(k => k not in _not-styles)

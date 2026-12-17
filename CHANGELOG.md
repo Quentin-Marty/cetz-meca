@@ -20,7 +20,8 @@ First version, extracted from a set of mechanical-engineering course notes.
   a canvas, theme key `zone`); an unknown kind of fill is an error. `plot-area(fill:)`; `tag(on:)` clears the
   pattern behind a label.
 - `bw`: no label lighter than `luma(110)` (accents 5 and 9 darker, accent 10 black; theme key `text` for the labels
-  in `guide`, whose lines stay light).
+  in `guide`, whose lines stay light). `series(k)` is all black (theme key `series`), with
+  solid and dashed `matrix-block` frames in turn (style key `frame`).
 - Optional line decoration per style (`deco: "zigzag" | "wave" | "coil"`).
 - Step helpers for progressive figures: `reveal`, `shown`, `only`.
 - Family `plots`: graphs in data coordinates (`plot`, `time-plot`, `freq-plot`, `transfer-plot`,

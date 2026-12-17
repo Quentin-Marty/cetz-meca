@@ -29,7 +29,8 @@ Missing brick, variant or option, or a motif drawn twice: add it to cetz-meca fi
   **Never** a colour, a thickness or a dash pattern in a brick (a dash only when it carries meaning,
   e.g. `guide`).
 - Physical meaning is a local alias in the document: `#let load = "accent-2"`. Usual convention: head of
-  `docs/BRIQUES.md`. `series(k)` cycles four accents for families of curves.
+  `docs/BRIQUES.md`. `series(k)` cycles four styles for elements or families of curves (in `bw`: all black;
+  overlapping `matrix-block` frames are solid and dashed in turn).
 - Primitives read the theme from the CeTZ context (`get-ctx` + `_theme(ctx)`), so `set-theme(t)` works.
   Built-in themes `screen`, `print`, `bw` (`--input theme=…`; French aliases `ecran`, `impression`, `nb`).
 - Outside a canvas: `ink(style)`, `pen(style, weight)`, `tint(style)`, `tint(style, zone: true)`.
@@ -43,8 +44,8 @@ Missing brick, variant or option, or a motif drawn twice: add it to cetz-meca fi
 
   Use as few fills as possible, and `"zone"` only when the figure loses its meaning without the fill (area under a
   curve, the highlighted element of a mesh, two compared areas, a cut wall): not for a mass, a beam or a box, whose
-  outline is enough. Patterns in `bw`: `/` for stroke and accents 1, 6, 10; `\` for guide, dimension and accents 2, 3,
-  7, 9, 11; dots for accents 4, 5, 8; give neighbouring zones styles with different patterns. In small cells (a
+  outline is enough. Patterns in `bw`: `/` for stroke and accents 1, 5, 6; `\` for guide, dimension and accents 2, 3,
+  7, 9, 10, 11; dots for accents 4 and 8; give neighbouring zones styles with different patterns. In small cells (a
   sparse matrix), a thicker outline may read better than a pattern. A label placed on a zone with `tag` takes
   `on: <the same fill>`, which clears the pattern behind it (`mass`, `flow-box` and `plot-area` do it themselves).
 - In `bw` accents differ by grey level only, except accents 2 (dashed) and 7 (dotted): two curves of a graph that

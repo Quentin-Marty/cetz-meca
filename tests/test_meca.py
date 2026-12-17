@@ -141,6 +141,12 @@ def fill(tmp_path, theme, value):
     return {c for _, c in im.crop((2, 2, im.width - 2, im.height - 2)).getcolors(1 << 24)}
 
 
+def fill_bytes(tmp_path, value):
+    """Image of the fill in bw."""
+    fill(tmp_path, "bw", value)
+    return (tmp_path / "fill.png").read_bytes()
+
+
 def test_fills(tmp_path):
     """A zone is the plain tint on screen and in print, a pattern on opaque white in bw, where plain fills are white."""
     for theme in ("screen", "print"):
@@ -150,6 +156,8 @@ def test_fills(tmp_path):
         assert fill(tmp_path, "bw", f'"{style}"') == {white}
         zone = fill(tmp_path, "bw", f'("zone", "{style}")')
         assert white in zone and len(zone) > 1 and all(r == g == b for r, g, b in zone), style
+    # neighbouring elements of series(k) have different patterns
+    assert len({fill_bytes(tmp_path, f'("zone", series({k}))') for k in range(3)}) == 3
     for bad in ('("hatched", "accent-5")', '("zone",)'):
         assert "is not a style" in fill(tmp_path, "bw", bad)
 

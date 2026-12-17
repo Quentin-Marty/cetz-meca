@@ -8,7 +8,8 @@
 // CeTZ canvas — it is stored in the canvas context, which every primitive reads when it draws.
 //
 // A theme = a dictionary with one entry (c: colour, dash: pattern[, deco: "zigzag"|"wave"|"coil"][, t: fill colour]
-// [, zone: fill of ("zone", style), default = the plain fill][, text: colour of the labels, default = c])
+// [, zone: fill of ("zone", style), default = the plain fill][, text: colour of the labels, default = c]
+// [, frame: dash of a matrix-block, where the frames of neighbouring elements overlap, default = dash])
 // per style below; optional keys: `weights` (thicknesses), `paper` (background colour),
 // `flat-tint` (fill colour of every style without its own `t`, e.g. white on paper), `text-paint` (one colour for every
 // label, used by tools/overlap.py).
@@ -16,6 +17,7 @@
 //   guide      construction lines, grids, reminders
 //   dimension  dimensions, measurements
 //   accent-1 … accent-11  neutral accents
+// Optional key `series`: the styles of `series(k)` (default: src/themes/series.typ).
 // Optional key `cycle`: ordered ((style, dash), …) used by the plot series (src/plots) when a series
 // gives no style; black and white tells series apart by dash patterns since it has no colour.
 #import "@preview/cetz:0.5.2"
@@ -68,13 +70,15 @@
     accent-2: (c: luma(60), dash: "dashed", zone: _falling),
     accent-3: (c: black, dash: none, zone: _falling),
     accent-4: (c: black, dash: none, zone: _dots),
-    accent-5: (c: luma(110), dash: none, zone: _dots),
+    accent-5: (c: luma(110), dash: none, zone: _rising),
     accent-6: (c: luma(60), dash: none, zone: _rising),
     accent-7: (c: luma(60), dash: "dotted", zone: _falling),
     accent-8: (c: luma(60), dash: none, zone: _dots),
     accent-9: (c: luma(110), dash: none, zone: _falling),
-    accent-10: (c: black, dash: none, zone: _rising),
+    accent-10: (c: black, dash: none, zone: _falling, frame: "dashed"),
     accent-11: (c: luma(80), dash: none, zone: _falling),
+    // one style per element: all black, neighbours differ by their pattern and by the dash of their matrix block
+    series: ("stroke", "accent-10", "accent-4", "accent-10"),
     cycle: (("accent-3", none), ("accent-3", "dashed"), ("accent-6", "dotted"), ("accent-1", "dash-dotted"), ("accent-5", "densely-dashed")),
   ),
 )

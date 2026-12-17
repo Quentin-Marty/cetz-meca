@@ -51,6 +51,6 @@
   let (x, y) = _xy(o, "matrix-block")
   let (r, c) = if type(size) == array { size } else { (size, size) }
   let (i, j) = (i - base, j - base)
-  rectangle((x + j * cell + inset, y - i * cell - inset), (x + (j + c) * cell - inset, y - (i + r) * cell + inset),
-    radius: radius, style: style, weight: weight, fill: fill)
+  cetz.draw.get-ctx(ctx => rectangle((x + j * cell + inset, y - i * cell - inset), (x + (j + c) * cell - inset, y - (i + r) * cell + inset),
+    radius: radius, style: style, weight: weight, fill: fill, dash: _style(style, _theme(ctx)).at("frame", default: auto)))
 }
