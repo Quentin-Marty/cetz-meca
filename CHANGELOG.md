@@ -5,7 +5,7 @@
 First version, extracted from a set of mechanical-engineering course notes.
 
 - 104 bricks in 12 families: primitives, elements, supports, structures, actions, dimensions,
-  graphs, plots, blocks, matrices, misc, assemblies (index: `docs/BRIQUES.md`, search: `just briques`).
+  graphs, plots, blocks, matrices, misc, assemblies (index: `docs/BRICKS.md`, search: `just bricks`).
 - Continuum mechanics: `curved-beam`, `cylinder` (any axis direction, cross-sections, anchors),
   `tube-section`, `hatch`, `beam-load`, `radial-load` (circle or any polar contour), `stress-element`,
   `triad` (optional out-of-plane vector), `normal-axis`.
@@ -13,8 +13,12 @@ First version, extracted from a set of mechanical-engineering course notes.
   `supported-beam(labels:)`, `distributed-load(envelope:)`, `fn-series(breaks:)`; short dimensions
   switch to outside arrows; `ground` spreads its hatches along the whole polyline.
 - Clear error messages for wrong inputs.
+- English throughout: a figure of a document is `#let steps = N` and `#let drawing(step: none)`;
+  `tools/migrate_figures.py` converts figures written with the former French names (labels untouched).
+  Tools: `just bricks`, `just brick-new`, `meca fixture-check --threshold`.
 - Neutral styles (`stroke`, `guide`, `dimension`, `accent-1` … `accent-11`) and weights; built-in
-  themes `screen`, `print`, `bw` selected with `--input theme=…`; custom themes with `set-theme`.
+  themes `screen`, `print`, `bw` selected with `--input theme=…`; custom themes with `set-theme`; any other theme name is an error
+  (no French aliases).
 - Fills: `fill: style` is decorative (white in `bw`, no grey to halftone), `fill: ("zone", style)` marks an area that
   carries information (same tint on `screen` and `print`, hatching or dots in `bw`; `tint(style, zone: true)` outside
   a canvas, theme key `zone`); an unknown kind of fill is an error. `plot-area(fill:)`; `tag(on:)` clears the

@@ -1,5 +1,5 @@
 // cetz-meca — composable CeTZ bricks for mechanics diagrams (entry point of the package).
-// Index of every brick: docs/BRIQUES.md ; search: `just briques <word>` in the repository.
+// Index of every brick: docs/BRICKS.md ; search: `just bricks <word>` in the repository.
 #import "src/themes/mod.typ": themes, theme, theme-name, is-print, set-theme, ink, pen, tint, paper, paper-of, series, default-weights, shown, only, reveal
 #import "src/primitives/mod.typ": *
 #import "src/elements/mod.typ": *

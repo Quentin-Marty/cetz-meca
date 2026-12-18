@@ -1,6 +1,6 @@
 # cetz-meca bricks (generated index — do not edit)
 
-Search: `just briques <word>`. Import: `#import "@preview/cetz-meca:0.1.0": *`. Styles: stroke, guide, dimension, accent-1…11; weights: thin, normal, medium, thick, heavy, band.
+Search: `just bricks <word>`. Import: `#import "@preview/cetz-meca:0.1.0": *`. Styles: stroke, guide, dimension, accent-1…11; weights: thin, normal, medium, thick, heavy, band.
 Usual convention (local aliases in a document, never in the library): accent-1 known data · accent-2 applied load · accent-3 unknown/solution · accent-4 node · accent-5 element/spring · accent-6 imposed displacement · accent-7 initial condition · accent-8 mode 1 · accent-9…11 series.
 
 ## primitives

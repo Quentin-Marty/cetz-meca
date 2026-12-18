@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Skeleton of a new brick: file with its normalised comment, export, gallery entry.
 
-  brique_new.py <family> <name> [--base primitives|linear-element|plot]
+  brick_new.py <family> <name> [--base primitives|linear-element|plot]
 
 - creates src/<family>/<name>.typ (TODO fields: `just lint` fails until they are filled);
 - exports it from src/<family>/mod.typ; a new family also gets its mod.typ, its import in lib.typ
-  and its place in ORDER (tools/briques.py);
+  and its place in ORDER (tools/bricks.py);
 - adds an entry to gallery/catalogue.typ (gallery/plots.typ for the plots family).
 The procedure and the contracts of the bases are in docs/BRICK.md.
 """
@@ -96,7 +96,7 @@ def main():
         (fdir / "mod.typ").write_text(f"// src/{family}/mod.typ — TODO one line: what this family holds (entry point of the family).\n", encoding="utf-8")
         lib = ROOT / "lib.typ"
         lib.write_text(lib.read_text(encoding="utf-8").replace('#import "src/assemblies/mod.typ": *', f'#import "src/{family}/mod.typ": *\n#import "src/assemblies/mod.typ": *'), encoding="utf-8")
-        br = ROOT / "tools" / "briques.py"
+        br = ROOT / "tools" / "bricks.py"
         br.write_text(br.read_text(encoding="utf-8").replace('"blocks", "assemblies"', f'"blocks", "{family}", "assemblies"'), encoding="utf-8")
         print(f"new family {family}: src/{family}/mod.typ (fill its header), lib.typ, ORDER")
     f.write_text(TEMPLATES[base].format(family=family, name=name), encoding="utf-8")

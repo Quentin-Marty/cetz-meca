@@ -4,7 +4,7 @@ Every brick, variant or option lives in this repository, never in a document tha
 
 ## 1. Search, then choose the lowest level
 
-`just briques <word>` (French or English). Then:
+`just bricks <word>` (French or English). Then:
 
 | situation | do | example in the code |
 |---|---|---|
@@ -21,11 +21,11 @@ function with a `type: "…"` argument for different concepts.
 elements, masses) · supports · structures (beams, frames) · actions (forces, loads, moments) ·
 dimensions (dimensions, displacements, angles) · graphs (axes, mode shapes) · plots (graphs in data
 coordinates) · blocks (block diagrams) · matrices (matrices as grids of cells) · misc (specific devices) · assemblies (ready-made systems).
-A new family only if none fits; `just brique-new` then creates it.
+A new family only if none fits; `just brick-new` then creates it.
 
 ## 2. Skeleton
 
-`just brique-new <family> <name> [primitives|linear-element|plot]` creates `src/<family>/<name>.typ`
+`just brick-new <family> <name> [primitives|linear-element|plot]` creates `src/<family>/<name>.typ`
 from the matching example, exports it from `mod.typ`, adds a gallery entry (`gallery/catalogue.typ`,
 `gallery/plots.typ` for plots). `just lint` fails until the `TODO` fields are written.
 
@@ -85,8 +85,8 @@ lint (comments ⇄ code, `ex` compile, gallery coverage), gallery, bw theme, lab
 ## 8. Non-regression corpus (`tests/corpus/`)
 
 Every figure accepted in a document using the library is frozen in a corpus: `figures/<id>.typ` (source
-with its labels already expanded: no `tex(` left), `ref/<id>-<step>.png` (one reference per step, 110 ppi,
-`theme=ecran`) and `lib/` (the one-line imports those sources need). The fixtures are rendered against this
+with its labels already expanded: no `tex(` left; it defines `#let steps = N` and `#let drawing(step: none)`),
+`ref/<id>-<step>.png` (one reference per step, 110 ppi, `theme=screen`) and `lib/` (the one-line imports those sources need). The fixtures are rendered against this
 working tree.
 
 The corpus holds figures of private course material: it is a **separate private repository**
@@ -114,4 +114,8 @@ small figures of `tests/fixtures/`. `fixture-add` and `fixture-approve` need the
   references are both out of date. `meca fixture-add <resolved figure> <image>… --replace` replaces
   both, and removes the references of steps that no longer exist. Never `fixture-approve` for this: it
   would keep the old source.
+- A figure still written with the former French names (`#let etapes`, `dessin(etape:)`) is refused:
+  `python3 tools/migrate_figures.py <file or dir>` converts it (labels untouched).
+- Statuses of `fixture-check`: `diff` (over `--threshold`, % of pixels, default 0.1), `size`, `no-reference`,
+  `error` (compilation), `orphan-reference`; `--json` gives them with the key `diff`.
 - `uv run pytest` tests the tool and, when the corpus is there, replays all of it (~30 s).

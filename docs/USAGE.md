@@ -1,7 +1,7 @@
 # Using cetz-meca — short guide
 
 Brick contents (signatures, anchors, variants, examples) are **not** repeated here: search them with
-`just briques <word>` (French or English), or read `docs/BRIQUES.md`. Visual catalogue: `just gallery`
+`just bricks <word>` (French or English), or read `docs/BRICKS.md`. Visual catalogue: `just gallery`
 → `gallery/catalogue.png`.
 
 ## 1. Making a figure
@@ -9,7 +9,7 @@ Brick contents (signatures, anchors, variants, examples) are **not** repeated he
 1. Look at the source (crop, sketch) and decide what the figure *shows*: that fixes the roles.
 2. Break it into concepts (mass, spring, support, load, dimension, mode shape, graph…). The object drawn
    may differ (car, cart, block): same concept → same brick.
-3. Search each concept: `just briques <word>`; look at a document that already uses the brick
+3. Search each concept: `just bricks <word>`; look at a document that already uses the brick
    ("documents" column of the index).
 4. Write the document with **only** brick calls, their assembly (coordinates, loops, computations) and
    labels. No raw CeTZ (`line`, `rect`, `circle`, `content`…, nor `cetz.draw.rect(…)`; only `cetz.canvas` and the
@@ -29,10 +29,10 @@ Missing brick, variant or option, or a motif drawn twice: add it to cetz-meca fi
   **Never** a colour, a thickness or a dash pattern in a brick (a dash only when it carries meaning,
   e.g. `guide`).
 - Physical meaning is a local alias in the document: `#let load = "accent-2"`. Usual convention: head of
-  `docs/BRIQUES.md`. `series(k)` cycles four styles for elements or families of curves (in `bw`: all black;
+  `docs/BRICKS.md`. `series(k)` cycles four styles for elements or families of curves (in `bw`: all black;
   overlapping `matrix-block` frames are solid and dashed in turn).
 - Primitives read the theme from the CeTZ context (`get-ctx` + `_theme(ctx)`), so `set-theme(t)` works.
-  Built-in themes `screen`, `print`, `bw` (`--input theme=…`; French aliases `ecran`, `impression`, `nb`).
+  Built-in themes `screen`, `print`, `bw` (`--input theme=…`; any other name is an error).
 - Outside a canvas: `ink(style)`, `pen(style, weight)`, `tint(style)`, `tint(style, zone: true)`.
 - **Fills: the figure says what a fill means, the theme decides how to show it.**
 
@@ -54,7 +54,7 @@ Missing brick, variant or option, or a motif drawn twice: add it to cetz-meca fi
 
 ## 4. Shared base functions
 
-Reuse these instead of re-implementing a motif (`just briques <name>` for the signature):
+Reuse these instead of re-implementing a motif (`just bricks <name>` for the signature):
 
 | need | function |
 |---|---|

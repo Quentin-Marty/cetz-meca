@@ -3,8 +3,8 @@
 // and a weight ("thin", "thick"…). Styles carry no physical meaning: a document may alias them,
 // e.g. `#let load = "accent-2"`.
 //
-// Built-in theme: chosen at compile time, `typst compile --input theme=screen|print|bw`
-// (French aliases: ecran, impression, nb). Custom theme: `set-theme(my-theme)` at the start of a
+// Built-in theme: chosen at compile time, `typst compile --input theme=screen|print|bw` (any other name is an
+// error, never a silent screen). Custom theme: `set-theme(my-theme)` at the start of a
 // CeTZ canvas — it is stored in the canvas context, which every primitive reads when it draws.
 //
 // A theme = a dictionary with one entry (c: colour, dash: pattern[, deco: "zigzag"|"wave"|"coil"][, t: fill colour]
@@ -82,11 +82,10 @@
     cycle: (("accent-3", none), ("accent-3", "dashed"), ("accent-6", "dotted"), ("accent-1", "dash-dotted"), ("accent-5", "densely-dashed")),
   ),
 )
-#let _aliases = (ecran: "screen", impression: "print", nb: "bw")
 
-// Raw name given on the command line, and the built-in theme it selects.
+// Name given on the command line, and the built-in theme it selects.
 #let theme-name = sys.inputs.at("theme", default: "screen")
-#let _key = _aliases.at(theme-name, default: theme-name)
-#let theme = themes.at(_key, default: themes.screen)
-#let is-print = _key in ("print", "bw")  // no coloured backgrounds
+#let theme = themes.at(theme-name, default: none)
+#if theme == none { panic("unknown theme " + repr(theme-name) + ": one of " + themes.keys().map(repr).join(", ")) }
+#let is-print = theme-name in ("print", "bw")  // no coloured backgrounds
 

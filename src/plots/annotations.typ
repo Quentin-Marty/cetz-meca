@@ -55,7 +55,7 @@
 // uses: guide, tag, plot-x, plot-y
 // variants: horizontal line at y across the frame (or from x0 to x1 in data) ; label at the end `side` ("east" right, "west" left, outside the line)
 // alias: ligne horizontale, niveau, seuil, asymptote horizontale, valeur limite, horizontal line, level, threshold
-// ex: plot(annotate: p => plot-hline(p, 0.5, label: [seuil]))
+// ex: plot(annotate: p => plot-hline(p, 0.5, label: [threshold]))
 #let plot-hline(p, y, label: none, x0: none, x1: none, side: "east", style: "guide", weight: "thin", dash: "dashed") = {
   let _ = _one-of(side, ("east", "west"), "plot-hline", "side")
   let v = plot-y(p, y)

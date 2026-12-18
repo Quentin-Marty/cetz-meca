@@ -54,13 +54,16 @@ def test_add_check_approve(env, capsys):
     capsys.readouterr()
     assert run(env, "fixture-check") == 1
     out = capsys.readouterr().out
-    assert f"{TWO}-2: ecart" in out and f"{TWO}-1" not in out
+    assert f"{TWO}-2: diff" in out and f"{TWO}-1" not in out
     page = (build / "index.html").read_text(encoding="utf-8")
     assert f"meca fixture-approve {TWO}" in page and "difference" in page
     assert (build / "diff" / f"{TWO}-2.png").is_file()
 
+    assert run(env, "fixture-check", "--threshold", "100") == 0      # 25 % of the pixels tolerated
     assert run(env, "fixture-approve", TWO) == 0
     assert run(env, "fixture-check", "--all") == 0
+    with pytest.raises(SystemExit):                                  # the French names are gone
+        run(env, "fixture-check", "--seuil", "100")
 
 
 def test_add_refusals(env):
@@ -71,6 +74,9 @@ def test_add_refusals(env):
     bad.write_text(f.read_text(encoding="utf-8") + "\n#let x = tex(`\\vect{u}`)\n", encoding="utf-8")
     assert run(env, "fixture-add", bad, *imgs(src, ONE)) == 2               # tex( left
     assert run(env, "fixture-add", f, imgs(src, TWO)[0]) == 2               # image of another figure
+    old = src / "old.typ"
+    old.write_text(f.read_text(encoding="utf-8").replace("#let steps", "#let etapes"), encoding="utf-8")
+    assert run(env, "fixture-add", old, *imgs(src, ONE)) == 2               # old French contract
     assert not list((corpus / "figures").glob("*.typ"))
 
 
@@ -82,6 +88,8 @@ def test_add_existing_needs_replace(env):
     new.parent.mkdir()
     new.write_text((src / f"{ONE}.typ").read_text(encoding="utf-8"), encoding="utf-8")
     assert run(env, "fixture-add", new, *imgs(src, ONE)) == 2
+    with pytest.raises(SystemExit):
+        run(env, "fixture-add", new, *imgs(src, ONE), "--remplacer")
     assert (corpus / "figures" / f"{TWO}.typ").read_bytes() == (src / f"{TWO}.typ").read_bytes()
     assert run(env, "fixture-add", new, *imgs(src, ONE), "--replace") == 0
     assert (corpus / "figures" / f"{TWO}.typ").read_bytes() == new.read_bytes()
@@ -160,6 +168,8 @@ def test_fills(tmp_path):
     assert len({fill_bytes(tmp_path, f'("zone", series({k}))') for k in range(3)}) == 3
     for bad in ('("hatched", "accent-5")', '("zone",)'):
         assert "is not a style" in fill(tmp_path, "bw", bad)
+    for old in ("ecran", "impression", "nb"):                     # unknown theme: an error, never a silent screen
+        assert "unknown theme" in fill(tmp_path, old, '"accent-5"')
 
 
 def test_no_corpus(tmp_path, capsys):
@@ -181,6 +191,24 @@ def test_whole_corpus_at_head(tmp_path):
     """Every fixture against the rendering of the working tree; differences are listed, not just failed."""
     r = meca.check(CORPUS, tmp_path, [], True, 0.1)
     assert r["steps"] == sum(n for _, n in meca.fixtures(CORPUS))
-    lines = [f"{x['id']} step {x['step']}: {x['status']}" + (f" {x['ecart']:.2f} %" if x["ecart"] is not None else "")
+    lines = [f"{x['id']} step {x['step']}: {x['status']}" + (f" {x['diff']:.2f} %" if x["diff"] is not None else "")
              for x in r["results"]]
     assert not lines, f"{len(lines)} difference(s) (report {r['report']}):\n" + "\n".join(lines)
+
+
+def test_migrate_figures(tmp_path, capsys):
+    """Old figure contract -> English names; strings, comments and raw text (tex labels) untouched; idempotent."""
+    import migrate_figures as mf
+    old = ('// dessin en 2 etapes\n#let etapes = 2\n#let description = "dessin, etape 1"\n'
+           '#let dessin(etape: none) = cetz.canvas({\n  reveal(etape, 2, tag((0, 0), tex(`\\etape dessin`)))\n'
+           '  plot(step: etape, etape-max: 1)\n})\n')
+    new = ('// dessin en 2 etapes\n#let steps = 2\n#let description = "dessin, etape 1"\n'
+           '#let drawing(step: none) = cetz.canvas({\n  reveal(step, 2, tag((0, 0), tex(`\\etape dessin`)))\n'
+           '  plot(step: step, etape-max: 1)\n})\n')
+    assert mf.convert(old) == new and mf.convert(new) == new
+    f = tmp_path / "figures" / "a.typ"
+    f.parent.mkdir()
+    f.write_text(old, encoding="utf-8")
+    assert mf.main(["--check", str(tmp_path)]) == 1
+    assert mf.main([str(tmp_path)]) == 0 and f.read_text(encoding="utf-8") == new
+    assert mf.main(["--check", str(tmp_path)]) == 0

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Brick index of cetz-meca (src/**/*.typ): generation, search, lint.
 
-  briques.py [--figures DIR ...] [--out FILE]            regenerate the index and print it
-  briques.py [--figures DIR ...] <word>                  bricks whose name, family or alias contains <word>
-  briques.py [--figures DIR ...] [--out FILE] --lint     regenerate the index and check:
+  bricks.py [--figures DIR ...] [--out FILE]            regenerate the index and print it
+  bricks.py [--figures DIR ...] <word>                  bricks whose name, family or alias contains <word>
+  bricks.py [--figures DIR ...] [--out FILE] --lint     regenerate the index and check:
       errors (exit 1): brick without its normalised comment, missing field, unknown `uses`,
                        circular dependency, `sig` that differs from the real parameters, `uses` that
                        misses a brick the body calls, `ex` that does not compile (inside a canvas),
@@ -13,7 +13,7 @@
                 imports drawing code from another figure.
 
 --figures: folders of documents that use the bricks (default: gallery/), listed per brick in the index.
---out: index file (default: docs/BRIQUES.md).
+--out: index file (default: docs/BRICKS.md).
 
 Normalised comment, right above `#let <name>(` (one line per field):
   // brick: <name> | family: <family>
@@ -239,7 +239,7 @@ def generate(bricks, usage, out):
     used_by = {n: [m for m, b in bricks.items() if n in b["uses"]] for n in bricks}
     fams = sorted({b["family"] for b in bricks.values()}, key=lambda x: (ORDER.index(x) if x in ORDER else 99, x))
     text = ["# cetz-meca bricks (generated index — do not edit)", "",
-            "Search: `just briques <word>`. Import: `#import \"@preview/cetz-meca:0.1.0\": *`. "
+            "Search: `just bricks <word>`. Import: `#import \"@preview/cetz-meca:0.1.0\": *`. "
             "Styles: stroke, guide, dimension, accent-1…11; weights: thin, normal, medium, thick, heavy, band.",
             "Usual convention (local aliases in a document, never in the library): accent-1 known data · "
             "accent-2 applied load · accent-3 unknown/solution · accent-4 node · accent-5 element/spring · "
@@ -263,7 +263,7 @@ def search(word, bricks, usage):
     w = fold(word)
     found = [n for n, b in bricks.items() if w in fold(n) or w in fold(b["family"]) or any(w in fold(a) for a in b["alias"])]
     if not found:
-        print(f"no brick for “{word}” (see docs/BRIQUES.md; if it is missing, add it to cetz-meca)")
+        print(f"no brick for “{word}” (see docs/BRICKS.md; if it is missing, add it to cetz-meca)")
         return
     used_by = {n: [x for x, b in bricks.items() if n in b["uses"]] for n in bricks}
     for n in found:
@@ -336,7 +336,7 @@ def _local_drawing_functions(code, bricks):
     calls = re.compile(r"(?<![\w.-])(" + "|".join(sorted(map(re.escape, drawing), key=len, reverse=True)) + r")\(")
     for m in re.finditer(r"(?m)^\s*#?let ([a-zA-Z][\w-]*)\([^)]*\)\s*=\s*", code):
         name = m.group(1)
-        if name == "dessin":
+        if name == "drawing":
             continue
         start = m.end()
         if code[start:start + 1] == "{":
@@ -372,7 +372,7 @@ def check_figures(figs, bricks):
 
 def main():
     args = sys.argv[1:]
-    dirs, out, lint, words = [], ROOT / "docs" / "BRIQUES.md", False, []
+    dirs, out, lint, words = [], ROOT / "docs" / "BRICKS.md", False, []
     while args:
         a = args.pop(0)
         if a == "--figures":

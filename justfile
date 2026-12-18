@@ -5,21 +5,21 @@ py := "python3"
 default:
     @just --list
 
-# Check every brick (normalised comment, known `uses`, no cycle) and the gallery; regenerate docs/BRIQUES.md
+# Check every brick (normalised comment, known `uses`, no cycle) and the gallery; regenerate docs/BRICKS.md
 lint:
-    {{py}} tools/briques.py --lint --figures gallery --out docs/BRIQUES.md
+    {{py}} tools/bricks.py --lint --figures gallery --out docs/BRICKS.md
 
 # Brick index, or the bricks matching a word (name, family or alias, French or English)
-briques *word:
-    {{py}} tools/briques.py --figures gallery --out docs/BRIQUES.md {{word}}
+bricks *word:
+    {{py}} tools/bricks.py --figures gallery --out docs/BRICKS.md {{word}}
 
 # Render every gallery file to PNG (theme: screen, print, bw)
 gallery theme="screen":
     for f in gallery/*.typ; do typst compile --root . --input theme={{theme}} --ppi 130 "$f" "${f%.typ}{{ if theme == "screen" { "" } else { "-" + theme } }}.png"; done
 
-# Skeleton of a new brick (file, export, gallery entry): just brique-new <family> <name> [primitives|linear-element|plot]
-brique-new family name base="primitives":
-    {{py}} tools/brique_new.py {{family}} {{name}} --base {{base}}
+# Skeleton of a new brick (file, export, gallery entry): just brick-new <family> <name> [primitives|linear-element|plot]
+brick-new family name base="primitives":
+    {{py}} tools/brick_new.py {{family}} {{name}} --base {{base}}
 
 # Labels drawn on a line in the gallery (raster check of gallery/catalogue.typ and gallery/plots.typ)
 overlap:
@@ -48,9 +48,9 @@ fixture-approve id:
 fixture-add figure +images:
     uv run meca fixture-add {{figure}} {{images}}
 
-# Regenerate docs/BRIQUES.md
+# Regenerate docs/BRICKS.md
 docs:
-    {{py}} tools/briques.py --figures gallery --out docs/BRIQUES.md > /dev/null
+    {{py}} tools/bricks.py --figures gallery --out docs/BRICKS.md > /dev/null
 
 # Install the repository as the local package @local/cetz-meca:<version> (symbolic link, once per machine)
 install-local:

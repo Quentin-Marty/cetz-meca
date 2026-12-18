@@ -34,7 +34,7 @@
     x: (min: 0.01, max: 100), y: (min: 0, max: 3, ticks: ((1, [A]), (2, [B]))),
     span-series(((0.05, 10, 2),), label: [bande]),
     data-series(csv(bytes("f,v\n0.02,0.4\n0.1,0.9\n1,1.6\n10,0.7\n50,0.3")), label: [relevé]),
-    annotate: p => { plot-band(p, 0.5, 5, label: [zone], fill: "accent-5"); plot-hline(p, 1.6, label: [seuil]) },
+    annotate: p => { plot-band(p, 0.5, 5, label: [zone], fill: "accent-5"); plot-hline(p, 1.6, label: [threshold]) },
   )),
   ("plot: piecewise profile, plot-area (balance of two areas)", plot(size: "half", legend: none, grid: none,
     x: (min: 0, max: 4, ticks: none, label: $x$), y: (min: 0, max: 3, ticks: ((2.5, $c_0$), (1, $c_m$)), label: $c$),

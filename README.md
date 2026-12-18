@@ -217,7 +217,7 @@ internal: documents only call the bricks above, so it can be replaced without to
 
 ## Bricks
 
-Full index with signatures and dependencies: [`docs/BRIQUES.md`](docs/BRIQUES.md). Each brick is preceded
+Full index with signatures and dependencies: [`docs/BRICKS.md`](docs/BRICKS.md). Each brick is preceded
 by a normalised comment (signature, anchors, used bricks, variants, French and English aliases, example).
 
 | family | bricks |
