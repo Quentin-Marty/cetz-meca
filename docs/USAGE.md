@@ -32,11 +32,11 @@ Missing brick, variant or option, or a motif drawn twice: add it to cetz-meca fi
   `docs/BRICKS.md`. `series(k)` cycles four styles for elements or families of curves (in `bw`: all black;
   overlapping `matrix-block` frames are solid and dashed in turn).
 - Primitives read the theme from the CeTZ context (`get-ctx` + `_theme(ctx)`), so `set-theme(t)` works.
-  Built-in themes `screen`, `print`, `bw` (`--input theme=…`; any other name is an error).
+  Built-in themes `screen`, `bw` (`--input theme=…`; any other name is an error).
 - Outside a canvas: `ink(style)`, `pen(style, weight)`, `tint(style)`, `tint(style, zone: true)`.
 - **Fills: the figure says what a fill means, the theme decides how to show it.**
 
-  | in the figure | meaning | `screen`, `print` | `bw` |
+  | in the figure | meaning | `screen` | `bw` |
   |---|---|---|---|
   | `fill: "accent-5"` | decorative | light tint | white (still hides what is behind) |
   | `fill: ("zone", "accent-5")` | the area carries information | the same tint | pattern of the style: `/`, `\` or dots |

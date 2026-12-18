@@ -13,7 +13,7 @@ lint:
 bricks *word:
     {{py}} tools/bricks.py --figures gallery --out docs/BRICKS.md {{word}}
 
-# Render every gallery file to PNG (theme: screen, print, bw)
+# Render every gallery file to PNG (theme: screen, bw)
 gallery theme="screen":
     for f in gallery/*.typ; do typst compile --root . --input theme={{theme}} --ppi 130 "$f" "${f%.typ}{{ if theme == "screen" { "" } else { "-" + theme } }}.png"; done
 

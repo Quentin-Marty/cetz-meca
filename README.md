@@ -152,7 +152,7 @@ Each example is a complete file in [`gallery/`](https://raw.githubusercontent.co
   and eleven neutral accents `accent-1` … `accent-11`; `series(k)` cycles through four of them.
   Styles have no physical meaning: give them one locally, e.g. `#let load = "accent-2"`.
 - **Weights**: `thin`, `normal`, `medium`, `thick`, `heavy`, `band`.
-- **Built-in themes**: `screen` (default), `print` (darker shades), `bw` (grey levels and dash patterns, white
+- **Built-in themes**: `screen` (default), `bw` (grey levels and dash patterns, white
   fills; `fill: ("zone", style)` marks an area that carries information, shown there as hatching or dots),
   chosen at compile time: `typst compile --input theme=bw doc.typ`.
 - **Custom theme**: a dictionary with one entry `(c: colour, dash: pattern)` per style, optionally

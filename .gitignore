@@ -9,7 +9,6 @@ __pycache__/
 /gallery/*-tmp.png
 # theme variants are regenerated on demand (`just gallery bw`)
 /gallery/*-bw.png
-/gallery/*-print.png
 .claude/
 # optional private non-regression corpus, its own repository (docs/BRICK.md § 8)
 /tests/corpus/

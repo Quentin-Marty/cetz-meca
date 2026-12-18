@@ -3,7 +3,7 @@
 // and a weight ("thin", "thick"…). Styles carry no physical meaning: a document may alias them,
 // e.g. `#let load = "accent-2"`.
 //
-// Built-in theme: chosen at compile time, `typst compile --input theme=screen|print|bw` (any other name is an
+// Built-in theme: chosen at compile time, `typst compile --input theme=screen|bw` (any other name is an
 // error, never a silent screen). Custom theme: `set-theme(my-theme)` at the start of a
 // CeTZ canvas — it is stored in the canvas context, which every primitive reads when it draws.
 //
@@ -57,8 +57,6 @@
 
 #let themes = (
   screen: _screen,
-  // Colour print: same styles, darker shades (readable on paper).
-  print: _screen.pairs().map(((k, v)) => (k, if k == "cycle" { v } else { (c: v.c.darken(25%), dash: v.dash) })).to-dict(),
   // Strict black and white: grey levels + dash patterns to tell styles apart ; fills are white (they still hide
   // what is behind), zones have a pattern. Nothing that colours a label is lighter than luma(110).
   bw: (
@@ -87,5 +85,5 @@
 #let theme-name = sys.inputs.at("theme", default: "screen")
 #let theme = themes.at(theme-name, default: none)
 #if theme == none { panic("unknown theme " + repr(theme-name) + ": one of " + themes.keys().map(repr).join(", ")) }
-#let is-print = theme-name in ("print", "bw")  // no coloured backgrounds
+#let is-print = theme-name == "bw"  // no coloured backgrounds
 

@@ -17,10 +17,10 @@ First version, extracted from a set of mechanical-engineering course notes.
   `tools/migrate_figures.py` converts figures written with the former French names (labels untouched).
   Tools: `just bricks`, `just brick-new`, `meca fixture-check --threshold`.
 - Neutral styles (`stroke`, `guide`, `dimension`, `accent-1` … `accent-11`) and weights; built-in
-  themes `screen`, `print`, `bw` selected with `--input theme=…`; custom themes with `set-theme`; any other theme name is an error
+  themes `screen`, `bw` selected with `--input theme=…`; custom themes with `set-theme`; any other theme name is an error
   (no French aliases).
 - Fills: `fill: style` is decorative (white in `bw`, no grey to halftone), `fill: ("zone", style)` marks an area that
-  carries information (same tint on `screen` and `print`, hatching or dots in `bw`; `tint(style, zone: true)` outside
+  carries information (same tint on `screen`, hatching or dots in `bw`; `tint(style, zone: true)` outside
   a canvas, theme key `zone`); an unknown kind of fill is an error. `plot-area(fill:)`; `tag(on:)` clears the
   pattern behind a label.
 - `bw`: no label lighter than `luma(110)` (accents 5 and 9 darker, accent 10 black; theme key `text` for the labels

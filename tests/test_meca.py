@@ -156,9 +156,8 @@ def fill_bytes(tmp_path, value):
 
 
 def test_fills(tmp_path):
-    """A zone is the plain tint on screen and in print, a pattern on opaque white in bw, where plain fills are white."""
-    for theme in ("screen", "print"):
-        assert fill(tmp_path, theme, '("zone", "accent-5")') == fill(tmp_path, theme, '"accent-5"')
+    """A zone is the plain tint on screen, a pattern on opaque white in bw, where plain fills are white."""
+    assert fill(tmp_path, "screen", '("zone", "accent-5")') == fill(tmp_path, "screen", '"accent-5"')
     white = (255, 255, 255)
     for style in ("stroke", "guide", "dimension", *(f"accent-{k}" for k in range(1, 12))):
         assert fill(tmp_path, "bw", f'"{style}"') == {white}
@@ -168,7 +167,7 @@ def test_fills(tmp_path):
     assert len({fill_bytes(tmp_path, f'("zone", series({k}))') for k in range(3)}) == 3
     for bad in ('("hatched", "accent-5")', '("zone",)'):
         assert "is not a style" in fill(tmp_path, "bw", bad)
-    for old in ("ecran", "impression", "nb"):                     # unknown theme: an error, never a silent screen
+    for old in ("ecran", "print", "nb"):                     # unknown theme: an error, never a silent screen
         assert "unknown theme" in fill(tmp_path, old, '"accent-5"')
 
 
